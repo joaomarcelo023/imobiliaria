@@ -1,0 +1,5 @@
+<div class="foto" draggable="true">{{foto.id}}
+<div class="move"><b>Foto da galeria</b><button class="line" type="button" data-up aria-label="Mover para cima">↑</button><button type="button" class="line" data-down aria-label="Mover para baixo">↓</button><label>{{foto.DELETE}} Remover</label></div>
+{{foto.non_field_errors}}{% include "painel/campo.html" with f=foto.arquivo %}
+<details class="wide" {% if foto.errors %}open{% endif %}><summary>Legenda, visibilidade e enquadramento</summary><div class="fields">
+{% for f in foto.visible_fields %}{% if f.name != 'DELETE' and f.name != 'arquivo' %}{% include 'painel/campo.html' %}{% endif %}{% endfor %}</div></details></div>

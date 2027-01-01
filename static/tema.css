@@ -1,0 +1,11 @@
+.tema{--tom:#008747;--fundo:#00402c;--raio:11px}
+.tema.oceano{--g:#125479;--tom:#126489;--fundo:#082e49;--sand:#e8eef1;--bg:#f6f8fa}
+.tema.terracota{--g:#924124;--tom:#a44925;--fundo:#582512;--sand:#f3ebe4;--bg:#fcf9f6}
+.tema.ameixa{--g:#653969;--tom:#78477b;--fundo:#3e2244;--sand:#eee9f0;--bg:#faf8fa}
+.tema.retos{--r:5px;--raio:4px}
+.tema.arredondados{--r:24px;--raio:22px}
+.tema :is(.story,.card,.mock,.map img,.photo img,.gallery,.gallery img,aside,#anunciar,.amostra){border-radius:var(--r)}
+.tema :is(.busca,.btn,.options span,.chip){border-radius:var(--raio)}
+.tema :is(#anunciar,aside){background:linear-gradient(130deg,var(--g),var(--fundo))}
+.tema :is(.busca i,.dots [aria-pressed=true]:after,.story .venda){background:var(--tom)}
+.tema .tools [aria-pressed=true]{color:var(--g)}

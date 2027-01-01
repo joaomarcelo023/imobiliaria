@@ -1,0 +1,8 @@
+{% load painel ui %}
+{% for item in rows %}<a class="record" href="/painel/{% if aba == 'inicio' %}imoveis{% else %}{{aba}}{% endif %}/{{item.pk}}/">
+{% if item.capa %}{% img item.capa "" item.foco 90 %}{% elif item.imagem %}{% img item.imagem "" %}{% elif item.imovel.capa %}{% img item.imovel.capa "" %}{% elif aba != 'bairros' %}<i>{% ico 'image' %}</i>{% endif %}
+<div class="info"><b>{% firstof item.titulo item.nome item.imovel.titulo "Sem título" %}</b>
+<span>{% if item.codigo %}#{{item.codigo}}{% if item.bairro %} · {{item.bairro}}{% endif %}{% elif item.imovel %}#{{item.imovel.codigo}} · {{item.get_modalidade_display}}{% elif item.cidade %}{{item.cidade}} · {{item.uf}}{% else %}{{item.slug}}{% endif %}</span></div>
+{% if aba == 'imoveis' %}<div class="prices">{% for a in item.ofertas.all %}{% if a.ativa %}<span>{{a.get_modalidade_display}} · {{a.preco|reais}}</span>{% endif %}{% endfor %}</div>{% endif %}
+{% if item.situacao %}<span class="pill {{item.situacao}}">{{item.get_situacao_display}}</span>{% elif item.imovel %}<span class="pill {% if item.ativo %}publicado{% endif %}">{{item.ativo|yesno:"Ativo,Inativo"}}</span>{% endif %}{% ico 'edit' %}</a>
+{% empty %}<div class="empty">{% ico 'house' %}<h2>{% if q or filtro %}Nenhum resultado</h2><a href="?">Limpar filtros</a>{% elif aba == 'inicio' or aba == 'imoveis' %}Seu catálogo começa aqui</h2><p>Comece com um rascunho e publique quando estiver pronto.</p><a class="primary" href="/painel/imoveis/novo/">Cadastrar primeiro imóvel</a>{% else %}Nenhum cadastro por aqui</h2>{% endif %}</div>{% endfor %}

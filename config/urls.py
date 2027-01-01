@@ -2,8 +2,10 @@ from django.contrib import admin
 from django.urls import path, re_path
 from django.conf.urls.static import static
 from portal.views import *
+from django.urls import include
 
 urlpatterns = [
+    path("painel/", include("portal.painel")),
     path("favicon.ico", favicon),
     path("admin/", admin.site.urls),
     path("", page),

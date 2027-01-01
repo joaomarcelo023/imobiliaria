@@ -2,9 +2,9 @@
 <title>{{seo}} | {{cfg.marca}}</title><meta name="description" content="{{desc}}"><link rel="canonical" href="{{canonical}}">
 {% if not index %}<meta name="robots" content="noindex">{% endif %}{% if cfg.verificacao %}<meta name="google-site-verification" content="{{cfg.verificacao}}">{% endif %}
 <meta property="og:title" content="{{seo}}"><meta property="og:description" content="{{desc}}"><meta property="og:url" content="{{canonical}}"><meta property="og:image" content="{{social}}"><meta name="twitter:card" content="summary_large_image">
-{% if cfg.simbolo %}<link rel="icon" href="{{cfg.simbolo.url}}">{% endif %}<link rel="stylesheet" href="{% static 'site.css' %}?v=1">
-<script type="application/ld+json">{{ld|safe}}</script><script type="module" src="{% static 'site.js' %}?v=1"></script></head>
-<body data-csrf="{{csrf_token}}" data-reserva="{% if cfg.reserva %}{{cfg.reserva.url}}{% endif %}">
+{% if cfg.simbolo %}<link rel="icon" href="{{cfg.simbolo.url}}">{% endif %}<link rel="stylesheet" href="{% static 'site.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'tema.css' %}"><script type="application/ld+json">{{ld|safe}}</script><script type="module" src="{% static 'site.js' %}?v=1"></script></head>
+<body class="tema {{cfg.paleta}} {{cfg.cantos}}" data-csrf="{{csrf_token}}" data-reserva="{% if cfg.reserva %}{{cfg.reserva.url}}{% endif %}">
 <header class="wrap"><a class="logo" href="/">{% if cfg.logo %}<img src="{{cfg.logo.url}}" alt="{{cfg.marca}}">{% else %}{{cfg.marca}}{% endif %}</a>
 <div class="busca" aria-disabled="true">{% icon 'search' %}<span>Conte o que procura em {{cfg.cidade}}</span><small>Em breve</small><i>{% icon 'mic' %}</i></div>
 <a class="btn" href="/imoveis/#filtros" data-open="filtros">{% icon 'filter' %} Filtros</a>

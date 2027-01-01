@@ -10,7 +10,7 @@ class Politica:
         if (
             not settings.INDEX
             or request.path.startswith(
-                ("/api/", "/admin/", "/minha-lista/", "/previa/")
+                ("/painel/", "/api/", "/admin/", "/minha-lista/", "/previa/")
             )
             or response.status_code >= 400
         ):

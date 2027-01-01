@@ -1,0 +1,6 @@
+{% extends "painel/base.html" %}{% load painel %}
+{% block content %}<div class="heading"><h1>{{titulo}} <small>{{rows.paginator.count}}</small></h1>
+{% if aba != 'colecoes' %}<a class="primary" href="novo/">{% ico 'plus' %}Novo {{nome}}</a>{% endif %}</div>
+<section class="box"><form class="bar search"><label>{% ico 'search' %}<input name="q" value="{{q}}" placeholder="Buscar em {{titulo|lower}}" aria-label="Buscar"></label>
+{% if aba == 'imoveis' %}<select name="filtro" aria-label="Filtrar imóveis"><option value="">Todos os imóveis</option>{% for k,l in filtros %}<option value="{{k}}" {% if filtro == k %}selected{% endif %}>{{l}}</option>{% endfor %}</select>{% endif %}<button class="line">Buscar</button>{% if q or filtro %}<a href="?">Limpar</a>{% endif %}</form>
+{% include 'painel/linhas.html' %}{% if rows.has_other_pages %}<div class="bar">{% if rows.has_previous %}<a href="{% querystring page=rows.previous_page_number %}">Anterior</a>{% endif %}Página {{rows.number}} de {{rows.paginator.num_pages}}{% if rows.has_next %}<a href="{% querystring page=rows.next_page_number %}">Próxima</a>{% endif %}</div>{% endif %}</section>{% endblock %}

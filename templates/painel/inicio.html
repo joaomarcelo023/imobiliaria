@@ -1,0 +1,13 @@
+{% extends "painel/base.html" %}{% load painel ui %}
+{% block content %}
+<div class="heading"><div><h1>Visão geral</h1><p>{% ico 'calendar' %} {% now "l, j \d\e F \d\e Y" %}</p></div>
+<a class="primary" href="/painel/imoveis/novo/">{% ico 'plus' %}Novo imóvel</a></div>
+<div class="stats">{% for icon,label,n,v in stats %}<a class="box stat" href="/painel/imoveis/?filtro={{v}}"><i>{% ico icon %}</i><div>{{label}}<strong>{{n}}</strong></div></a>{% endfor %}</div>
+<div class="dash"><section class="box"><div class="bar"><h2>Imóveis recentes</h2><a href="/painel/imoveis/">Ver todos {% ico 'right' %}</a></div>
+{% include "painel/linhas.html" %}</section>
+<div class="stack"><section class="cover">{% if cfg.banner %}{% img cfg.banner "" %}{% endif %}<div><h2>Aparência do site</h2><a href="/painel/visual/">{% ico 'palette' %}Personalizar</a></div></section>
+<section class="box shortcuts"><h2>Acesso rápido</h2>
+<a href="/painel/condominios/novo/"><i>{% ico 'building' %}</i>Novo condomínio {% ico 'arrow' %}</a>
+<a href="/painel/stories/novo/"><i>{% ico 'layers' %}</i>Criar story {% ico 'arrow' %}</a>
+<a href="/painel/colecoes/"><i>{% ico 'image' %}</i>Editar coleções {% ico 'arrow' %}</a>
+<a href="/painel/contato/"><i>{% ico 'chat' %}</i>Configurar WhatsApp {% ico 'arrow' %}</a></section></div></div>{% endblock %}

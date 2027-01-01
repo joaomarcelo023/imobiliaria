@@ -108,6 +108,8 @@ class Configuracao(Base):
     class Meta:
         verbose_name_plural = "Configuração do portal"
 
+    paleta = opc("floresta oceano terracota ameixa")
+    cantos = opc("suaves retos arredondados")
     marca = txt("Serra Viva")
     slogan = txt("Imóveis na serra")
     cidade = txt("Teresópolis")

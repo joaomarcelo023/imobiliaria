@@ -30,6 +30,8 @@ Acesse /admin/ com a conta criada. Na instalação local original, pode usar ..\
 
 ## Operação
 
+Acesse /painel/ com seu superusuário para editar a aparência e administrar as ofertas. Veja o [guia do painel e atualização por Git](docs/PAINEL.md).
+
 - [Administração](docs/ADMINISTRACAO.md)
 - [Publicação](docs/PYTHONANYWHERE.md)
 - [Resultados e limites](docs/VALIDACAO.md)

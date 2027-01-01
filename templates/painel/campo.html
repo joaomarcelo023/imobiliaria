@@ -1,0 +1,10 @@
+{% load painel %}<div class="field {{f.field.widget.input_type}} {% if f.name in 'paleta titulo descricao atributos privacidade observacao destacar excluir resumo' or f.field.widget.input_type == 'file' %}wide{% endif %}">
+{% if f.name == 'paleta' %}<fieldset><legend>Cor principal</legend><div class="swatches">{% for opt in f %}<label>{{opt.tag}}<i class="tema {{opt.data.value}}"></i>{{opt.choice_label}}</label>{% endfor %}</div></fieldset>
+{% elif f.field.widget.input_type == 'file' %}
+<label class="upload">{% if f.value and not f.errors and f.value.url %}<img src="{{f.value.url}}" alt="">{% else %}<img hidden alt="">{% endif %}<span>{{f.label}}<small>{{f.help_text|default:"JPEG, PNG ou WebP"}}</small></span><b>{% ico 'upload' %} Escolher</b>{{f}}</label>
+{% elif f.field.widget.input_type == 'checkbox' and not f.field.widget.allow_multiple_selected %}
+<label class="toggle">{{f}}{{f.label}}</label>
+{% else %}
+<label for="{{f.id_for_label}}">{{f.label}}{% if f.field.required %} *{% endif %}</label>{{f}}
+{% if f.help_text %}<small>{{f.help_text}}</small>{% endif %}
+{% endif %}{{f.errors}}</div>

@@ -1,0 +1,39 @@
+{% extends "painel/base.html" %}{% load painel ui %}
+{% block content %}
+<form id="editor" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% if lugar and edicao %}<input type="hidden" name="versao" value="{{obj.atualizacao.isoformat}}">{% endif %}
+<div class="heading"><h1>{% if config %}{{titulo}}{% elif edicao %}Editar {{nome}}{% else %}Novo {{nome}}{% endif %}</h1>
+{% if edicao and obj.capa and aba == 'imoveis' %}<a class="line" href="/previa/{{obj.codigo}}/" target="_blank" rel="noopener">{% ico 'eye' %}Ver ficha salva</a>{% endif %}</div>
+{% if erro %}<div class="alert" role="alert">Revise os campos destacados. {{form.non_field_errors}}{% if request.FILES %}Selecione os arquivos novamente antes de salvar.{% endif %}</div>{% endif %}
+<div class="workspace {% if aba == 'visual' %}visual{% endif %}"><section class="box editor">
+{% if secoes|length > 1 %}<nav class="tabs">{% for n,fields in secoes %}<a href="#grupo{{forloop.counter}}">{{n}}</a>{% endfor %}</nav>{% endif %}
+{% for n,fields in secoes %}<section class="pad group" id="grupo{{forloop.counter}}">
+<h2>{{n}}</h2>
+{% if n == 'Localização' %}<p>Cadastre um <a target="_blank" href="/painel/bairros/novo/">novo bairro</a>{% if ofertas %} ou <a target="_blank" href="/painel/condominios/novo/">condomínio</a>{% endif %} em outra aba. <button type="button" id="refresh">Atualizar opções</button></p>{% endif %}
+{% if n == 'Mensagens' %}<p>Na compra, locação e visita, use {codigo}, {titulo}, {bairro} e {url} para incluir os dados da ficha.</p>{% endif %}
+{% if n == 'Identidade' %}<p>O logotipo mantém suas cores originais. A paleta altera os destaques, botões e fundos do site.</p>{% endif %}
+{% if n == 'Dados básicos' and lugar %}<p>Para publicar, preencha os dados básicos, escolha o bairro{% if ofertas %}, informe o preço em Valores{% endif %} e envie uma capa. Você pode salvar um rascunho a qualquer momento.</p>{% endif %}
+<div class="fields">{% for f in fields %}{% include 'painel/campo.html' %}{% endfor %}</div>
+{% if n == 'Valores' %}<p>Escolha uma ou ambas as modalidades. Para retirar uma oferta, altere sua situação ou desmarque a opção.</p>
+{% for a in ofertas %}<section class="offer"><label class="toggle"><input name="{{a.modo}}" type="checkbox" {% if a.ligado %}checked{% endif %}>{{a.nome}}</label>
+<div class="fields">{{a.form.non_field_errors}}{% for f in a.form %}{% include 'painel/campo.html' %}{% endfor %}</div></section>{% endfor %}{% endif %}
+{% if n == 'Fotos' %}<h2>Galeria</h2><p>A capa aparece primeiro. Selecione várias imagens de uma vez. Arraste as fotos ou use as setas para mudar a ordem.</p>
+{{fotos.management_form}}{{fotos.non_form_errors}}
+<label class="batch">{% ico 'plus' %} Adicionar fotos<input type="file" multiple accept="image/png,image/jpeg,image/webp" id="batch"></label>
+<div id="photos">{% for foto in fotos %}{% include 'painel/foto.html' %}{% endfor %}</div>
+<template id="modelo">{% include 'painel/foto.html' with foto=fotos.empty_form %}</template>{% endif %}
+</section>{% endfor %}</section>
+{% if aba == 'visual' %}
+<section class="box preview"><div class="bar"><h2>Prévia do site</h2>{% ico 'eye' %}</div>
+<div class="tema {{cfg.paleta}} {{cfg.cantos}}" id="sample"><div class="mocknav">{% if cfg.logo %}<img data-picture="logo" src="{{cfg.logo.url}}" alt="Logo">{% else %}<img data-picture="logo" hidden alt=""><b data-copy="marca">{{cfg.marca}}</b>{% endif %}<span class="btn">Filtros</span>{% ico 'menu' %}</div>
+<h2 data-copy="titulo">{{cfg.titulo}}</h2><p>É tipo stories: <b data-copy="stories">{{cfg.stories}}</b></p>
+<div class="mini">{% for item in amostra %}<div class="amostra">{% img item.capa "" %}<b>{{item.titulo}}</b></div>{% empty %}<p>Os imóveis cadastrados aparecerão aqui.</p>{% endfor %}</div>
+<h3 data-copy="chamada">{{cfg.chamada}}</h3>
+<img class="amostra" data-picture="mapa" {% if cfg.mapa %}src="{{cfg.mapa.url}}"{% else %}hidden{% endif %} alt="Mapa">
+<div class="samplehero amostra"><img data-picture="banner" {% if cfg.banner %}src="{{cfg.banner.url}}"{% else %}hidden{% endif %} alt=""><b data-copy="captacao">{{cfg.captacao}}</b></div></div><p class="note">Simulação da página inicial. Salve para aplicar ao site.</p></section>{% endif %}
+</div>
+<div class="save"><div id="progresso" hidden role="status">Salvando… <progress max="100"></progress></div><a href="{% if config %}/painel/{% else %}/painel/{{aba}}/{% endif %}">Cancelar</a>
+{% if lugar %}<div>{{form.situacao.errors}}<label>Situação {{form.situacao}}</label></div>{% endif %}
+<div class="push"></div><button class="primary" name="acao" value="salvar">{% ico 'check' %}{% if lugar and not edicao %}Salvar{% else %}Salvar alterações{% endif %}</button>
+{% if lugar and obj.situacao != 'publicado' %}<button class="line" name="acao" value="publicado">Publicar</button>{% endif %}</div>
+</form>{% endblock %}
+
