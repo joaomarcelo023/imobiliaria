@@ -1,0 +1,30 @@
+{% load static ui %}<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{seo}} | {{cfg.marca}}</title><meta name="description" content="{{desc}}"><link rel="canonical" href="{{canonical}}">
+{% if not index %}<meta name="robots" content="noindex">{% endif %}{% if cfg.verificacao %}<meta name="google-site-verification" content="{{cfg.verificacao}}">{% endif %}
+<meta property="og:title" content="{{seo}}"><meta property="og:description" content="{{desc}}"><meta property="og:url" content="{{canonical}}"><meta property="og:image" content="{{social}}"><meta name="twitter:card" content="summary_large_image">
+{% if cfg.simbolo %}<link rel="icon" href="{{cfg.simbolo.url}}">{% endif %}<link rel="stylesheet" href="{% static 'site.css' %}?v=1">
+<script type="application/ld+json">{{ld|safe}}</script><script type="module" src="{% static 'site.js' %}?v=1"></script></head>
+<body data-csrf="{{csrf_token}}" data-reserva="{% if cfg.reserva %}{{cfg.reserva.url}}{% endif %}">
+<header class="wrap"><a class="logo" href="/">{% if cfg.logo %}<img src="{{cfg.logo.url}}" alt="{{cfg.marca}}">{% else %}{{cfg.marca}}{% endif %}</a>
+<div class="busca" aria-disabled="true">{% icon 'search' %}<span>Conte o que procura em {{cfg.cidade}}</span><small>Em breve</small><i>{% icon 'mic' %}</i></div>
+<a class="btn" href="/imoveis/#filtros" data-open="filtros">{% icon 'filter' %} Filtros</a>
+<a href="/minha-lista/#favoritos" aria-label="Minha lista">{% icon 'heart' %}<b id="count">0</b></a>
+<button data-open="menu" aria-label="Menu">{% icon 'menu' %}<span>Menu</span></button></header>
+<dialog id="menu"><button class="close">×</button><h2>Menu</h2><nav><a href="/">Início</a><a href="/imoveis/?negociacao=venda">Comprar</a><a href="/imoveis/?negociacao=aluguel">Alugar</a><a href="/imoveis/">Ver todos os imóveis</a><a href="/condominios/">Condomínios</a><a href="/#selecionados">Selecionados</a><a href="/minha-lista/">Minha lista</a><a href="/#anunciar">Anunciar meu imóvel</a>{% if wa %}<a href="{{wa}}">WhatsApp</a>{% endif %}{% for l in links %}<a href="/pagina/{{l.slug}}/">{{l.nome}}</a>{% endfor %}</nav></dialog>
+{% include 'filtros.html' %}
+<main class="wrap">{% if demo and tela != 'home' %}<small class="demo">Demonstração · dados e imagens fictícios</small>{% endif %}{% if tela != 'home' %}<nav class="crumb"><a href="/">Início</a> / <a href="/imoveis/" id="back">Imóveis</a> / {{title}}</nav>{% endif %}
+{% if tela == 'ficha' or tela == 'previa' or tela == 'condominio' %}{% include 'ficha.html' %}
+{% else %}<h1>{{title}}</h1>
+{% if tela == 'home' %}{% include 'home.html' %}
+{% elif tela == 'minha' %}{% include 'minha.html' %}
+{% elif tela == 'lista' %}<p>{{texto}}</p>
+<div class="row"><h2>{{total}} imóve{{total|pluralize:"l,is"}}</h2><button class="btn" data-open="filtros">Filtros ({{chips|length}})</button>
+<form>{% for key,vals in p.lists %}{% if key != 'page' and key != 'ordem' %}{% for val in vals %}<input type="hidden" name="{{key}}" value="{{val}}">{% endfor %}{% endif %}{% endfor %}<select name="ordem" aria-label="Ordenar">{% for k,v in ordens %}<option value="{{k}}" {% if p.ordem == k %}selected{% endif %}>{{v}}</option>{% endfor %}</select><button>Ordenar</button></form></div>
+<div class="row">{% for label,u in chips %}<a class="chip" href="{{u}}">{{label}} ×</a>{% endfor %}<a href="{{acao}}">Limpar tudo</a></div>
+{% for e in erros %}<p>{{e}}</p>{% endfor %}<div class="grid">{% include 'cards.html' %}</div>
+{% if not total %}<p>{% if colecao == 'em-alta' %}Ainda não há tendência de alta para esta seleção.{% else %}Nenhum imóvel encontrado.{% endif %} <a href="/imoveis/">Ver catálogo completo</a></p>{% endif %}
+{% if pag.has_previous %}<a href="{% querystring page=pag.previous_page_number %}">Anterior</a>{% endif %}{% if pag.has_next %}<a href="{% querystring page=pag.next_page_number %}">Próxima</a>{% endif %}
+{% elif tela == 'condominios' %}<div class="grid">{% for c in predios_lista %}<a class="card" href="{{c.url}}">{% img c.capa c.titulo %}<h2>{{c.titulo}}</h2>{{c.bairro}}</a>{% endfor %}</div>
+{% else %}{{texto|linebreaks}}{% endif %}{% endif %}</main>
+<footer><div class="wrap row"><div>{% if cfg.rodape %}<img class="logo" src="{{cfg.rodape.url}}" alt="{{cfg.marca}}">{% endif %}<p>{{cfg.descricao}}</p>{{cfg.creci}} {{cfg.endereco}} {{cfg.email}} {{cfg.horario}} {% if wa %}<a href="{{wa}}">{{cfg.whatsapp}}</a>{% endif %}</div><nav><a href="/imoveis/">Ver todos os imóveis</a><a href="/condominios/">Condomínios</a><a href="/privacidade/">Privacidade</a></nav></div></footer>
+<div id="status" role="status"></div></body></html>

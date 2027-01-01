@@ -1,0 +1,5 @@
+{% load ui %}<div class="dados">{% if o.tipo.categoria != 'lote' %}
+{% if o.quartos != None %}<span>{% icon 'bed' %} {{o.quartos}} quarto{{o.quartos|pluralize}}{% if o.suites %} · {{o.suites}} suíte{{o.suites|pluralize}}{% endif %}</span>{% endif %}
+{% if o.banheiros != None %}<span>{% icon 'bath' %} {{o.banheiros}} banheiro{{o.banheiros|pluralize}}</span>{% endif %}
+{% if o.vagas != None %}<span>{% icon 'car' %} {{o.vagas}} vaga{{o.vagas|pluralize}}</span>{% endif %}{% else %}{{o.topografia}} {% if o.frente %}Frente {{o.frente}} m{% endif %}{% endif %}
+{% if o.area.0 != None %}<span>{% icon 'area' %} {{o.area.0|floatformat:"-2"}} m² {{o.area.1}}</span>{% endif %}</div>

@@ -1,0 +1,1 @@
+<div id="{{id}}" class="panel" {% if modo == 'aluguel' %}hidden{% endif %}><div class="row"><p>{% if not cards.0.volume %}Ainda sem visitas suficientes. Confira os mais recentes.{% endif %}</p><a href="/imoveis/?negociacao={{modo}}&ordem=popular">Ver todos</a></div><div class="slider"><div class="rail">{% include 'cards.html' %}</div></div></div>

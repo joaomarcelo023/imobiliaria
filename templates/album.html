@@ -1,0 +1,1 @@
+{% load ui %}<div class="panel slider" id="{{id}}" {% if id == 'comum' %}hidden{% endif %}><div class="rail">{% for f in o.galeria %}<a href="{{f.arquivo.url}}" data-legenda="{{f.legenda}}" {% if f.ambientada %}data-par="{{f.ambientada.url}}"{% endif %}>{% img f.arquivo f.alt f.foco %}</a>{% endfor %}</div></div>

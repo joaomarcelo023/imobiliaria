@@ -1,0 +1,14 @@
+{% load ui %}<div class="{% if tela != 'condominio' %}detail{% endif %}">
+<div class="head"><div class="row">{{o.tipo}} · {{o.bairro}} · #{{o.codigo}} {% if a and not preview %}{% include 'tools.html' %}<span id="visit" data-id="{{a.id}}" data-k="{{o.codigo}}" data-m="{{a.modalidade}}"></span>{% endif %}</div>
+<h1>{{o.titulo}}</h1><p>{% if o.predio %}<a href="{{o.predio.url}}">{{o.predio.titulo}}</a> · {% endif %}{{o.endereco}} {{o.bairro.cidade}} / {{o.bairro.uf}} {{o.entrega}}</p>
+<div class="tabs gallery"><div class="row"><button data-tab="principal" aria-pressed="true">{% if o.tipo %}Imóvel{% else %}Condomínio{% endif %} ({{o.galeria|length}})</button>{% if o.predio %}<button data-tab="comum">Condomínio ({{o.predio.galeria|length}})</button>{% endif %}<button id="grade" aria-pressed="false">Grade</button></div>
+{% include 'album.html' with id='principal' %}{% if o.predio %}{% include 'album.html' with id='comum' o=o.predio %}{% endif %}</div></div>
+{% if a %}<aside><div class="row">{% for k,v in o.disponiveis.items %}<a class="chip" href="?negociacao={{k}}" aria-current="{% if a == v %}true{% endif %}">{% if k == 'venda' %}Comprar{% else %}Alugar{% endif %} · {{v.preco|reais}}</a>{% endfor %}</div>
+<h2>{{a.get_modalidade_display}} <strong>{{a.preco|reais}}</strong></h2>
+{% include 'wa.html' with url=contato label='Falar pelo WhatsApp' %}
+<p>{{a.observacao}}</p>{% for n,r,v in a.despesas %}<p>{{n}} <b>{% if v != None %}{{v|reais}}{% else %}{{r}}{% endif %}</b></p>{% endfor %}
+<hr>{% if a.incompleto %}Subtotal conhecido{% elif a.modalidade == 'venda' %}Despesas mensais{% else %}Total mensal{% endif %} <b>{{a.mensal|reais}}</b>{% if visita %}<p><a href="{{visita}}">Combinar visita</a></p>{% endif %}</aside>{% endif %}
+<div>{% include 'dados.html' %}{{o.descricao|linebreaks}}{% for x in o.tags.values %}<span class="chip">{{x}}</span>{% endfor %}
+{% if o.predio %}<h2><a href="{{o.predio.url}}">{{o.predio.titulo}}</a></h2>{{o.predio.descricao|linebreaks}}{% for x in o.predio.tags.values %}<span class="chip">{{x}}</span>{% endfor %}{% endif %}</div></div>
+{% if tela == 'condominio' %}<section><h2>Unidades disponíveis</h2><p><a href="?negociacao=venda">Venda ({{nv}})</a> · <a href="?negociacao=aluguel">Locação ({{na}})</a></p><div class="grid">{% include 'cards.html' %}</div></section>{% endif %}
+<dialog id="viewer"><button class="close">×</button><button class="prev" aria-label="Anterior">‹</button><div><img alt=""><img alt="Ambientação ilustrativa" hidden></div><button class="next" aria-label="Próxima">›</button><p></p><label hidden>Real <input type="range" value="50"> Ambientado · ilustração</label><button id="zoom">Zoom</button></dialog>

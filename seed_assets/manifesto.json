@@ -1,0 +1,1234 @@
+[
+ {
+  "id": "1-0",
+  "arquivo": "1-0.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Sala • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "1-1",
+  "arquivo": "1-1.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "1-10",
+  "arquivo": "1-10.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 10,
+  "foco": 50
+ },
+ {
+  "id": "1-11",
+  "arquivo": "1-11.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Terraço • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 11,
+  "foco": 50
+ },
+ {
+  "id": "1-2",
+  "arquivo": "1-2.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Suíte • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "1-3",
+  "arquivo": "1-3.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Varanda • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "1-4",
+  "arquivo": "1-4.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Banheiro • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 4,
+  "foco": 50
+ },
+ {
+  "id": "1-5",
+  "arquivo": "1-5.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Jantar • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 5,
+  "foco": 50
+ },
+ {
+  "id": "1-6",
+  "arquivo": "1-6.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Leitura • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 6,
+  "foco": 50
+ },
+ {
+  "id": "1-7",
+  "arquivo": "1-7.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Escritório • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 7,
+  "foco": 50
+ },
+ {
+  "id": "1-8",
+  "arquivo": "1-8.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Lavanderia • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 8,
+  "foco": 50
+ },
+ {
+  "id": "1-9",
+  "arquivo": "1-9.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Corredor • 1",
+  "destino": "Imóvel",
+  "vinculo": "1",
+  "ordem": 9,
+  "foco": 50
+ },
+ {
+  "id": "10-0",
+  "arquivo": "10-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 10",
+  "destino": "Imóvel",
+  "vinculo": "10",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "10-1",
+  "arquivo": "10-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 10",
+  "destino": "Imóvel",
+  "vinculo": "10",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "10-2",
+  "arquivo": "10-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 10",
+  "destino": "Imóvel",
+  "vinculo": "10",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "10-3",
+  "arquivo": "10-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 10",
+  "destino": "Imóvel",
+  "vinculo": "10",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "11-0",
+  "arquivo": "11-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 11",
+  "destino": "Imóvel",
+  "vinculo": "11",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "11-1",
+  "arquivo": "11-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 11",
+  "destino": "Imóvel",
+  "vinculo": "11",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "11-2",
+  "arquivo": "11-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 11",
+  "destino": "Imóvel",
+  "vinculo": "11",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "11-3",
+  "arquivo": "11-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 11",
+  "destino": "Imóvel",
+  "vinculo": "11",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "12-0",
+  "arquivo": "12-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 12",
+  "destino": "Imóvel",
+  "vinculo": "12",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "12-1",
+  "arquivo": "12-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 12",
+  "destino": "Imóvel",
+  "vinculo": "12",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "12-2",
+  "arquivo": "12-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 12",
+  "destino": "Imóvel",
+  "vinculo": "12",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "12-3",
+  "arquivo": "12-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 12",
+  "destino": "Imóvel",
+  "vinculo": "12",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "13-0",
+  "arquivo": "13-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 13",
+  "destino": "Imóvel",
+  "vinculo": "13",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "13-1",
+  "arquivo": "13-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 13",
+  "destino": "Imóvel",
+  "vinculo": "13",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "13-2",
+  "arquivo": "13-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 13",
+  "destino": "Imóvel",
+  "vinculo": "13",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "13-3",
+  "arquivo": "13-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 13",
+  "destino": "Imóvel",
+  "vinculo": "13",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "14-0",
+  "arquivo": "14-0.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 14",
+  "destino": "Imóvel",
+  "vinculo": "14",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "14-1",
+  "arquivo": "14-1.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 14",
+  "destino": "Imóvel",
+  "vinculo": "14",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "14-2",
+  "arquivo": "14-2.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 14",
+  "destino": "Imóvel",
+  "vinculo": "14",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "14-3",
+  "arquivo": "14-3.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 14",
+  "destino": "Imóvel",
+  "vinculo": "14",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "15-0",
+  "arquivo": "15-0.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 15",
+  "destino": "Imóvel",
+  "vinculo": "15",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "15-1",
+  "arquivo": "15-1.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 15",
+  "destino": "Imóvel",
+  "vinculo": "15",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "15-2",
+  "arquivo": "15-2.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 15",
+  "destino": "Imóvel",
+  "vinculo": "15",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "15-3",
+  "arquivo": "15-3.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 15",
+  "destino": "Imóvel",
+  "vinculo": "15",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "16-0",
+  "arquivo": "16-0.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Terreno • 16",
+  "destino": "Imóvel",
+  "vinculo": "16",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "16-1",
+  "arquivo": "16-1.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Aclive • 16",
+  "destino": "Imóvel",
+  "vinculo": "16",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "16-2",
+  "arquivo": "16-2.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Bosque • 16",
+  "destino": "Imóvel",
+  "vinculo": "16",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "16-3",
+  "arquivo": "16-3.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Acesso • 16",
+  "destino": "Imóvel",
+  "vinculo": "16",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "17-0",
+  "arquivo": "17-0.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Fachada • 17",
+  "destino": "Condomínio",
+  "vinculo": "17",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "17-1",
+  "arquivo": "17-1.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Entrada • 17",
+  "destino": "Condomínio",
+  "vinculo": "17",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "17-2",
+  "arquivo": "17-2.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Piscina • 17",
+  "destino": "Condomínio",
+  "vinculo": "17",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "17-3",
+  "arquivo": "17-3.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Jardim • 17",
+  "destino": "Condomínio",
+  "vinculo": "17",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "18-0",
+  "arquivo": "18-0.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Fachada • 18",
+  "destino": "Condomínio",
+  "vinculo": "18",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "18-1",
+  "arquivo": "18-1.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Entrada • 18",
+  "destino": "Condomínio",
+  "vinculo": "18",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "18-2",
+  "arquivo": "18-2.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Piscina • 18",
+  "destino": "Condomínio",
+  "vinculo": "18",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "18-3",
+  "arquivo": "18-3.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Jardim • 18",
+  "destino": "Condomínio",
+  "vinculo": "18",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "19-0",
+  "arquivo": "19-0.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Fachada • 19",
+  "destino": "Condomínio",
+  "vinculo": "19",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "19-1",
+  "arquivo": "19-1.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Entrada • 19",
+  "destino": "Condomínio",
+  "vinculo": "19",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "19-2",
+  "arquivo": "19-2.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Piscina • 19",
+  "destino": "Condomínio",
+  "vinculo": "19",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "19-3",
+  "arquivo": "19-3.jpg",
+  "dimensoes": [
+   356,
+   356
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Jardim • 19",
+  "destino": "Condomínio",
+  "vinculo": "19",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "2-0",
+  "arquivo": "2-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 2",
+  "destino": "Imóvel",
+  "vinculo": "2",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "2-1",
+  "arquivo": "2-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 2",
+  "destino": "Imóvel",
+  "vinculo": "2",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "2-2",
+  "arquivo": "2-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 2",
+  "destino": "Imóvel",
+  "vinculo": "2",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "2-3",
+  "arquivo": "2-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 2",
+  "destino": "Imóvel",
+  "vinculo": "2",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "3-0",
+  "arquivo": "3-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 3",
+  "destino": "Imóvel",
+  "vinculo": "3",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "3-1",
+  "arquivo": "3-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 3",
+  "destino": "Imóvel",
+  "vinculo": "3",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "3-2",
+  "arquivo": "3-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 3",
+  "destino": "Imóvel",
+  "vinculo": "3",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "3-3",
+  "arquivo": "3-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 3",
+  "destino": "Imóvel",
+  "vinculo": "3",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "4-0",
+  "arquivo": "4-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 4",
+  "destino": "Imóvel",
+  "vinculo": "4",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "4-1",
+  "arquivo": "4-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 4",
+  "destino": "Imóvel",
+  "vinculo": "4",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "4-2",
+  "arquivo": "4-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 4",
+  "destino": "Imóvel",
+  "vinculo": "4",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "4-3",
+  "arquivo": "4-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 4",
+  "destino": "Imóvel",
+  "vinculo": "4",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "5-0",
+  "arquivo": "5-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 5",
+  "destino": "Imóvel",
+  "vinculo": "5",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "5-1",
+  "arquivo": "5-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 5",
+  "destino": "Imóvel",
+  "vinculo": "5",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "5-2",
+  "arquivo": "5-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 5",
+  "destino": "Imóvel",
+  "vinculo": "5",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "5-3",
+  "arquivo": "5-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 5",
+  "destino": "Imóvel",
+  "vinculo": "5",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "6-0",
+  "arquivo": "6-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 6",
+  "destino": "Imóvel",
+  "vinculo": "6",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "6-1",
+  "arquivo": "6-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 6",
+  "destino": "Imóvel",
+  "vinculo": "6",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "6-2",
+  "arquivo": "6-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 6",
+  "destino": "Imóvel",
+  "vinculo": "6",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "6-3",
+  "arquivo": "6-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 6",
+  "destino": "Imóvel",
+  "vinculo": "6",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "7-0",
+  "arquivo": "7-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 7",
+  "destino": "Imóvel",
+  "vinculo": "7",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "7-1",
+  "arquivo": "7-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 7",
+  "destino": "Imóvel",
+  "vinculo": "7",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "7-2",
+  "arquivo": "7-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 7",
+  "destino": "Imóvel",
+  "vinculo": "7",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "7-3",
+  "arquivo": "7-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 7",
+  "destino": "Imóvel",
+  "vinculo": "7",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "8-0",
+  "arquivo": "8-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 8",
+  "destino": "Imóvel",
+  "vinculo": "8",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "8-1",
+  "arquivo": "8-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 8",
+  "destino": "Imóvel",
+  "vinculo": "8",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "8-2",
+  "arquivo": "8-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 8",
+  "destino": "Imóvel",
+  "vinculo": "8",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "8-3",
+  "arquivo": "8-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 8",
+  "destino": "Imóvel",
+  "vinculo": "8",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "9-0",
+  "arquivo": "9-0.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista principal • 9",
+  "destino": "Imóvel",
+  "vinculo": "9",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "9-1",
+  "arquivo": "9-1.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Cozinha • 9",
+  "destino": "Imóvel",
+  "vinculo": "9",
+  "ordem": 1,
+  "foco": 50
+ },
+ {
+  "id": "9-2",
+  "arquivo": "9-2.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Quarto • 9",
+  "destino": "Imóvel",
+  "vinculo": "9",
+  "ordem": 2,
+  "foco": 50
+ },
+ {
+  "id": "9-3",
+  "arquivo": "9-3.jpg",
+  "dimensoes": [
+   412,
+   229
+  ],
+  "origem": "ImageGen • demonstração original",
+  "alt": "Vista externa • 9",
+  "destino": "Imóvel",
+  "vinculo": "9",
+  "ordem": 3,
+  "foco": 50
+ },
+ {
+  "id": "logo",
+  "arquivo": "logo.png",
+  "dimensoes": [
+   660,
+   160
+  ],
+  "origem": "Arte própria",
+  "alt": "logo",
+  "destino": "Configuração",
+  "vinculo": "logo",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "mapa",
+  "arquivo": "mapa.png",
+  "dimensoes": [
+   1200,
+   260
+  ],
+  "origem": "Arte própria",
+  "alt": "mapa",
+  "destino": "Configuração",
+  "vinculo": "mapa",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "simbolo",
+  "arquivo": "simbolo.png",
+  "dimensoes": [
+   160,
+   160
+  ],
+  "origem": "Arte própria",
+  "alt": "simbolo",
+  "destino": "Configuração",
+  "vinculo": "simbolo",
+  "ordem": 0,
+  "foco": 50
+ },
+ {
+  "id": "social",
+  "arquivo": "social.png",
+  "dimensoes": [
+   1200,
+   630
+  ],
+  "origem": "Arte própria",
+  "alt": "social",
+  "destino": "Configuração",
+  "vinculo": "social",
+  "ordem": 0,
+  "foco": 50
+ }
+]
