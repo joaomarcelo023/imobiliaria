@@ -1,5 +1,5 @@
 {% load ui %}<div class="{% if tela != 'condominio' %}detail{% endif %}">
-<div class="head"><div class="row">{{o.tipo}} · {{o.bairro}} · #{{o.codigo}} {% if a and not preview %}{% include 'tools.html' %}<span id="visit" data-id="{{a.id}}" data-k="{{o.codigo}}" data-m="{{a.modalidade}}"></span>{% endif %}</div>
+<div class="head"><div class="row">{{o.tipo}} · {{o.bairro}} · #{{o.codigo}} {% if a and not preview and permitir_visita %}{% include 'tools.html' %}<span id="visit" data-id="{{a.id}}" data-k="{{o.codigo}}" data-m="{{a.modalidade}}"></span>{% endif %}</div>
 <h1>{{o.titulo}}</h1><p>{% if o.predio %}<a href="{{o.predio.url}}">{{o.predio.titulo}}</a> · {% endif %}{{o.endereco}} {{o.bairro.cidade}} / {{o.bairro.uf}} {{o.entrega}}</p>
 <div class="tabs gallery"><div class="row"><button data-tab="principal" aria-pressed="true">{% if o.tipo %}Imóvel{% else %}Condomínio{% endif %} ({{o.galeria|length}})</button>{% if o.predio %}<button data-tab="comum">Condomínio ({{o.predio.galeria|length}})</button>{% endif %}<button id="grade" aria-pressed="false">Grade</button></div>
 {% include 'album.html' with id='principal' %}{% if o.predio %}{% include 'album.html' with id='comum' o=o.predio %}{% endif %}</div></div>

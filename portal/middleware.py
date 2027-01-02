@@ -10,12 +10,27 @@ class Politica:
         if (
             not settings.INDEX
             or request.path.startswith(
-                ("/painel/", "/api/", "/admin/", "/minha-lista/", "/previa/")
+                (
+                    "/pesquisa/",
+                    "/painel/",
+                    "/api/",
+                    "/admin/",
+                    "/minha-lista/",
+                    "/previa/",
+                )
             )
             or response.status_code >= 400
         ):
             response["X-Robots-Tag"] = "noindex"
         response["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+        if getattr(response, "pode_ditar", False):
+            response["Permissions-Policy"] = (
+                "geolocation=(), microphone=(self), on-device-speech-recognition=(self), camera=()"
+            )
+        if request.path in ("/", "/mapa/") and response.status_code == 200:
+            response["Permissions-Policy"] = response["Permissions-Policy"].replace(
+                "geolocation=()", "geolocation=(self)"
+            )
         if request.path.startswith("/admin/"):
             response["Permissions-Policy"] += ", unload=(self)"
         return response

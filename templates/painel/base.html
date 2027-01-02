@@ -7,7 +7,7 @@
 <body>{% if menu %}
 <aside id="nav"><div class="brand">{% include "painel/marca.html" %}<button id="fechar" aria-label="Fechar menu">{% ico 'close' %}</button></div>
 <nav>{% for grupo,items in menu %}<small>{% if forloop.first %}Gestão{% else %}{{grupo}}{% endif %}</small>
-{% for k,t,i in items %}<a href="/painel/{% if k != 'inicio' %}{{k}}/{% endif %}" {% if aba == k %}aria-current="page"{% endif %}>{% ico i %}{{t}}</a>{% endfor %}{% endfor %}</nav>
+{% for k,t,i in items %}<a href="/painel/{% if k != 'inicio' %}{{k}}/{% endif %}" {% if aba == k %}aria-current="page"{% endif %}>{% ico i %}{{t}}</a>{% endfor %}{% endfor %}{% if user.is_superuser %}<a href="/painel/pesquisa/">{% ico "gear" %}Simular pesquisa</a><a href="/painel/mapa/">{% ico "gear" %}Mapa da carteira</a>{% endif %}</nav>
 <div class="bottom"><a href="/admin/">{% ico 'gear' %}Admin avançado</a>
 <div class="user"><b>{{user.username|first|upper}}</b><div>{{user.first_name|default:user.username}}<span>Administrador</span></div>
 <form method="post" action="/painel/sair/">{% csrf_token %}<button aria-label="Sair" title="Sair">{% ico 'exit' %}</button></form></div></div></aside>
@@ -15,5 +15,5 @@
 <header><button id="abrir" aria-label="Abrir menu">{% ico 'menu' %}</button><a href="/painel/">Painel</a>{% ico 'arrow' %}<b>{{titulo}}</b><div class="push"></div>{% if demo %}<span class="pill">Demonstração</span>{% endif %}<a class="site" href="/" target="_blank" rel="noopener">Ver site {% ico 'out' %}</a></header>
 {% endif %}
 <main {% if not menu %}class="login"{% endif %}>
-{% for msg in messages %}<div role="status" class="ok">{% ico 'check' %}{{msg}}<button aria-label="Fechar" type="button" data-dismiss>{% ico 'close' %}</button></div>{% endfor %}
+{% for msg in messages %}<div role="status" class="{% if msg.tags == 'error' %}alert{% else %}ok{% endif %}">{% ico 'check' %}{{msg}}<button aria-label="Fechar" type="button" data-dismiss>{% ico 'close' %}</button></div>{% endfor %}
 {% block content %}{% endblock %}</main></body></html>

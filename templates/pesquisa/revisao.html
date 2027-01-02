@@ -1,0 +1,24 @@
+{% load static %}<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Revisar pesquisa | {{cfg.marca}}</title>
+<link rel="stylesheet" href="{% static 'site.css' %}"><link rel="stylesheet" href="{% static 'tema.css' %}"><link rel="stylesheet" href="{% static 'pesquisa.css' %}"></head>
+<body class="tema {{cfg.paleta}} {{cfg.cantos}}"><main class="wrap revisao">
+<a class="logo" href="/">{{cfg.marca}}</a>
+<h1>{% if simular %}Simular pesquisa{% elif proprietario %}Anunciar meu imóvel{% else %}Revisar pesquisa{% endif %}</h1>
+{% if aviso %}<p role="alert">{{aviso}}</p>{% endif %}
+{% if proprietario %}<p>Fale com a equipe para anunciar seu imóvel.</p>{% if contato %}<a href="{{contato}}" class="btn">Conversar no WhatsApp</a>{% else %}<a href="/#anunciar">Ver opções de contato</a>{% endif %}{% endif %}
+{% for item in resumo %}<span class="chip">{{item}}</span> {% endfor %}
+{% if r.pendencias %}<p>Não consegui aplicar “{{r.pendencias|join:", "}}”.</p>{% endif %}
+<form method="post">{% csrf_token %}
+<input type="hidden" name="contexto" value="{{contexto}}"><input type="hidden" name="canal" value="{{canal}}">
+{% if r.pergunta %}<h2>{{r.pergunta}}</h2>{% endif %}
+{% for token in escolhas %}<input type="hidden" name="decisao" value="{{token}}">{% endfor %}
+{% for token,nome in ambiguidades %}<button class="btn" name="decisao" value="{{token}}">{{nome}}</button> {% endfor %}
+{% for valor,nome in r.opcoes %}<button class="btn" name="escolha" value="{{valor}}" formnovalidate>{{nome}}</button> {% endfor %}
+{% if url %}<p><a class="btn" href="{{url}}">{% if simular %}Prévia{% else %}Continuar com estes filtros{% endif %} · {{total}} resultado{{total|pluralize}}</a></p>{% endif %}
+<p><label>Seu pedido<textarea name="texto" maxlength="500" rows="3" required>{{texto}}</textarea></label></p>
+<button class="btn">{% if simular %}Simular{% else %}Pesquisar{% endif %}</button> <a href="/imoveis/#filtros">Abrir filtros</a></form>
+<p>Experimente “Comprar apartamento com dois quartos” ou “Alugar casa até 3 mil”.</p>
+{% if simular %}<p><a href="/admin/portal/termobusca/add/">Ensinar sinônimo</a> · <a href="/admin/">Administração</a></p>
+{% if r %}<h2>Diagnóstico · v{{r.versao}}</h2><p>{{r.modo}} · {{r.intencao}} · {{r.estado}} · {{total}} correspondências</p>
+<p>Tokens · {{r.tokens|join:" / "}}</p>{% for a,b,regra,x in r.trechos %}<div>{{a}}–{{b}} · {{regra}} → {{x}}</div>{% endfor %}
+<p>Filtros · {{r.filtros}}</p>{% endif %}{% endif %}</main></body></html>

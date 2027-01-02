@@ -44,7 +44,8 @@ class Portal(TestCase):
 
     def test_home(self):
         h = self.client.get("/").content.decode()
-        self.assertEqual(h.count('aria-disabled="true"'), 4)
+        self.assertEqual(h.count('aria-disabled="true"'), 1)
+        self.assertEqual(h.count('action="/pesquisa/interpretar/"'), 2)
         self.assertLess(h.index("É tipo stories"), h.index("Continue <"))
         self.assertNotIn("wa.me/", h)
         self.assertNotIn("corretor", h)

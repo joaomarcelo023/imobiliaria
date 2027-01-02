@@ -81,3 +81,14 @@ python manage.py test
 ```
 
 O teste de navegador usa banco e mídia temporários. Gera capturas da demonstração em docs/capturas. Sem a variável TESTAR_PAINEL, o teste do Chrome é pulado. Não há senhas padrão.
+
+## Ativar e ocultar imóveis de demonstração
+
+Para atualizar uma instalação existente do painel, envie as alterações do repositório pelo Git, faça o backup do banco e da mídia e siga os comandos de atualização indicados acima. A migração 0003 mantém o modo de demonstração desligado por padrão no servidor. Preserve o .env atual e o banco de produção.
+
+1. Entre em /painel/visual/ com a conta de superusuário. Salve outras alterações pendentes antes de usar o botão.
+2. Em Imóveis de demonstração, clique em Ativar imóveis demo. A confirmação informa que os exemplos ficam públicos. Aguarde a mensagem de conclusão. Na primeira vez, o banco recebe 16 imóveis, três condomínios, bairros de exemplo e stories. As fotos são importadas de seed_assets para a mídia do servidor. Confira a cota do plano antes desta primeira carga.
+3. Confira as fichas identificadas como Demo. No servidor, esses anúncios não geram conversas nem visitas comerciais. Os indicadores do painel visual e a contagem de captação continuam considerando apenas os imóveis reais.
+4. Clique em Ocultar imóveis demo para retirar os exemplos da navegação pública, incluindo links diretos, filtros e listas. A preferência fica gravada no banco. Os exemplos e arquivos permanecem armazenados para a próxima ativação.
+
+Enquanto houver exemplos na página inicial, no catálogo ou em uma listagem, essa página recebe noindex. As fichas reais mantêm suas regras de indexação e contato. Antes de divulgar comercialmente o site, oculte os exemplos e confira o sitemap. O admin avançado continua permitindo acesso aos registros armazenados. Evite editar os registros DEMO como se fossem anúncios comerciais.

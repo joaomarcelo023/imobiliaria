@@ -14,6 +14,8 @@ py -3.12 -m venv .venv || goto error
 :ready
 "%PY%" manage.py migrate || goto error
 "%PY%" manage.py seed_demo || goto error
+"%PY%" manage.py dicionario || goto error
+"%PY%" manage.py mapa_demo || goto error
 echo Abra http://127.0.0.1:8000/
 "%PY%" manage.py runserver 127.0.0.1:8000 --noreload
 exit /b

@@ -1,0 +1,18 @@
+{% load painel %}
+<section class="box demo-control" aria-labelledby="titulo-demo">
+  <i>{% ico 'layers' %}</i>
+  <div>
+    <h2 id="titulo-demo">Imóveis de demonstração <span class="pill {% if demo %}publicado{% endif %}">{% if demo %}Visíveis{% else %}Ocultos{% endif %}</span></h2>
+    {% if demo %}
+      <p>Os visitantes veem exemplos com selo Demo. Ocultá-los mantém os anúncios reais e as fotos.</p>
+    {% else %}
+      <p>Exiba 16 imóveis, 3 condomínios e stories fictícios no site público, com selo Demo e sem contato comercial nas fichas.</p>
+    {% endif %}
+    <small>As páginas com exemplos ficam fora da indexação enquanto eles aparecem.</small>
+  </div>
+  {% if demo %}
+    <button class="line" form="alternar-demo" name="acao" value="ocultar">Ocultar imóveis demo</button>
+  {% else %}
+    <button class="primary" form="alternar-demo" name="acao" value="ativar">Ativar imóveis demo</button>
+  {% endif %}
+</section>

@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}{% load static %}{% block extrahead %}{{block.super}}{% include 'mapa/recursos.html' %}<script defer src="{% static 'geo/editor.js' %}"></script>{% endblock %}
+{% block content %}<h1>Localização da carteira</h1>
+<p><a href="/admin/portal/mapa/">Configuração do mapa</a> · <a href="/admin/portal/referencia/">Referências</a> · <a href="/admin/portal/imovel/?geografia=revisar">Aguardando revisão</a></p>
+{{geo|json_script:"geo-config"}}{{pontos|json_script:"geo-carteira"}}
+<p>Ao abrir o mapa, o OpenStreetMap recebe a região explorada. Verde indica anúncio mapeável. Cinza indica posição aprovada fora da vitrine.</p>
+<button type="button" class="button" id="abrir-geo">Abrir mapa da carteira</button><p id="aviso-geo"></p><div class="cartografia" hidden></div>
+<table><thead><tr><th>Cadastro</th><th>Publicação</th><th>Precisão</th><th>Mapa público</th></tr></thead>
+<tbody>{% for o,m,publico in linhas %}<tr><td><a href="/admin/portal/{{m}}/{{o.pk}}/change/#id_precisao">{{o}}</a></td><td>{{o.situacao}}</td><td>{{o.get_precisao_display}}</td><td>{{publico|yesno:"Sim,Não"}}</td></tr>{% endfor %}</tbody></table>{% endblock %}

@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)], on=(s,fn)=>all(s).forEach(e=>e.onclick=fn)
 const post=(url,body)=>fetch('/api/'+url+'/',{method:'POST',headers:{'X-CSRFToken':document.body.dataset.csrf},body})
 const notify=t=>{$('#status').textContent=t;setTimeout(()=>$('#status').textContent='',3500)}
-function fallback(img){if(img.tagName==='IMG'&&document.body.dataset.reserva&&!img.dataset.failed){img.dataset.failed=1;img.srcset='';img.src=document.body.dataset.reserva}}
+function fallback(img){if(!img.closest?.('.leaflet-container')&&img.tagName==='IMG'&&document.body.dataset.reserva&&!img.dataset.failed){img.dataset.failed=1;img.srcset='';img.src=document.body.dataset.reserva}}
 document.addEventListener('error',e=>fallback(e.target),true)
 all('img').filter(i=>i.complete&&!i.naturalWidth).forEach(fallback)
 on('[data-open]',e=>{e.preventDefault();let d=$('#'+e.currentTarget.dataset.open);d.showModal();if(d.id==='filtros')update()})
@@ -90,7 +90,7 @@ if(viewer){
  viewer.onclose=()=>items[pos].focus({preventScroll:true})
  $('#zoom').onclick=()=>viewer.classList.toggle('zoom')
  swipe($('div',viewer),d=>{if(!viewer.classList.contains('zoom'))go(d)})
- if(document.referrer.startsWith(location.origin+'/')&&/\/(imoveis|selecao|venda|aluguel)\//.test(new URL(document.referrer).pathname))$('#back').onclick=e=>{e.preventDefault();history.back()}
+ if(document.referrer.startsWith(location.origin+'/')&&/\/(imoveis|mapa|selecao|venda|aluguel)\//.test(new URL(document.referrer).pathname))$('#back').onclick=e=>{e.preventDefault();history.back()}
 }
 let memory={},tab=location.hash==='#favoritos'?'favoritos':'recentes',revision=0
 let blocked=false
@@ -104,8 +104,10 @@ function add(k,id,m){let v=read(k).filter(x=>x[0]!==id);v.unshift([id,m,Date.now
 function sync(){
  let fav=read('favoritos')
  $('#count').textContent=fav.length
+ document.dispatchEvent(new CustomEvent('carteira',{detail:{fav,seen:read('recentes')}}))
  all('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',fav.some(x=>x[0]===b.dataset.fav)))
 }
+document.addEventListener('novos-cards',()=>{photos();sync()})
 async function refresh(){
  sync()
  let n=++revision

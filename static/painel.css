@@ -71,3 +71,7 @@ summary{cursor:pointer;color:var(--green);font-weight:500}details[open] summary{
 #progresso{flex:1}#progresso progress{accent-color:var(--green);max-width:100%}#editor[inert] .save>*:not(#progresso){display:none}
 @media(max-width:600px){.foto .upload img{width:100%;height:160px}.swatches label{flex:1 0 42%}}
 @media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:8px 12px}.tabs a{padding:10px 1px;font-size:14px}.tabs .active{background:var(--light);border-radius:7px;border-color:transparent}.tabs a.invalid{color:#932b19;background:#fff1ec}.field input,.field select,.field textarea{font-size:16px}.heading .line{max-width:142px}.heading h1{overflow-wrap:anywhere}}
+.demo-control{display:flex;gap:16px;align-items:center;padding:22px 24px;margin-bottom:22px}
+.demo-control div{flex:1}.demo-control h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:19px}
+.demo-control p{margin:6px 0 2px;font-size:15px}.demo-control button[aria-busy]{cursor:progress;opacity:.75}
+@media(max-width:810px){.demo-control{display:block;padding:17px}.demo-control i{display:none}.demo-control button{margin-top:12px;width:100%}}

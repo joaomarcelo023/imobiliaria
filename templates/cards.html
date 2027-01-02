@@ -1,8 +1,8 @@
 {% load ui %}{% for o in cards %}<article class="card" data-code="{{o.codigo}}">
 <div class="photo">{% if not fixo %}<a href="{{o.link}}">{% endif %}{% img o.capa o.titulo o.foco %}{% if not fixo %}</a>
 <div class="tools">{% include 'tools.html' %}</div>{% if o.galeria|length > 1 %}<template>{% for f in o.galeria %}<span data-src="{{f.arquivo.url}}" data-alt="{{f.alt}}"></span>{% endfor %}</template><button class="prev" aria-label="Foto anterior">‹</button><button class="next" aria-label="Próxima foto">›</button><small>1 / {{o.galeria|length}}</small>{% endif %}{% endif %}</div>
-{% include 'dados.html' %}<div><strong>{{o.bairro}}</strong> · #{{o.codigo}}</div>
+{% include 'dados.html' %}<div>{% if o.demo %}<em class="selo">Demo</em> {% endif %}<strong>{{o.bairro}}</strong> · #{{o.codigo}}</div>
 {% if o.predio %}<span>{{o.predio.titulo}}</span>{% endif %}
 <h3>{% if fixo %}{{o.titulo}}{% else %}<a href="{{o.link}}">{{o.titulo}}</a>{% endif %}</h3>
-<div class="price">{% for a in o.opcoes %}<div>{{a.get_modalidade_display}} <strong>{{a.preco|reais}}</strong>{% if a.modalidade == 'aluguel' %}<br><small>{% if a.incompleto %}Subtotal conhecido{% else %}Total mensal{% endif %} {{a.mensal|reais}}</small>{% endif %}</div>{% endfor %}</div>
-{% if not fixo %}<a href="{{o.link}}" class="btn">Entre sem bater</a>{% endif %}</article>{% endfor %}
+{% if o.motivos %}<small>Atende à preferência por {{o.motivos|join:", "}}</small>{% endif %}<div class="price">{% for a in o.opcoes %}<div>{{a.get_modalidade_display}} <strong>{{a.preco|reais}}</strong>{% if a.modalidade == 'aluguel' %}<br><small>{% if a.incompleto %}Subtotal conhecido{% else %}Total mensal{% endif %} {{a.mensal|reais}}</small>{% endif %}</div>{% endfor %}</div>
+{% if no_mapa %}<small class="distancia"></small><button type="button" class="localizar">Mostrar no mapa</button>{% endif %}{% if not fixo %}<a href="{{o.link}}" class="btn">{% if no_mapa %}Ver imóvel{% else %}Entre sem bater{% endif %}</a>{% endif %}</article>{% endfor %}

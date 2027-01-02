@@ -6,30 +6,36 @@ from datetime import timedelta
 from collections import Counter
 from django.utils.text import slugify
 from copy import copy
+from .pesquisa.criterios import avaliar, custo, validar as validar_parametros
 
 
-def publicados(model):
+def publicados(model, exibir_demo, leve=False):
     qs = (
         model.objects.filter(situacao="publicado", bairro__isnull=False)
         .exclude(capa="")
         .exclude(slug="")
-        .select_related("bairro")
-        .prefetch_related("fotos", "atributos")
+        .select_related("bairro", "referencia")
+        .prefetch_related("atributos", "ausentes")
     )
-    if not settings.DEMO:
+    if not leve:
+        qs = qs.prefetch_related("fotos")
+    if not exibir_demo:
         qs = qs.filter(demo=False)
     return qs
 
 
-def preparar(o):
+def preparar(o, leve=False):
     o.galeria = [
         dict(arquivo=o.capa, alt=o.alt or o.titulo, legenda=o.titulo, foco=o.foco)
-    ] + [f for f in o.fotos.all() if f.ativa]
+    ] + ([] if leve else [f for f in o.fotos.all() if f.ativa])
     o.tags = {x.slug: x.nome for x in o.atributos.all()}
+    o.negativos = {x.slug for x in o.ausentes.all()}
     return o
 
 
-def catalogo():
+def catalogo(exibir_demo=None, leve=False):
+    if exibir_demo is None:
+        exibir_demo = ExibicaoDemo.habilitada()
     hoje = timezone.localdate()
     atual = hoje - timedelta(days=6)
     stats = {
@@ -41,23 +47,29 @@ def catalogo():
             b=Count("id", filter=Q(dia__lt=atual)),
         )
     }
-    cs = {c.pk: preparar(c) for c in publicados(Condominio)}
+    cs = {c.pk: preparar(c, leve) for c in publicados(Condominio, exibir_demo, leve)}
     itens = []
     for o in (
-        publicados(Imovel)
+        publicados(Imovel, exibir_demo, leve)
         .filter(tipo__ativo=True)
         .select_related("tipo")
         .prefetch_related("ofertas")
-        .order_by("-publicado", "-pk")
+        .order_by("demo", "-publicado", "-pk")
     ):
         o.disponiveis = {a.modalidade: a for a in o.ofertas.all() if a.ativa}
         if not o.disponiveis:
             continue
-        preparar(o)
+        preparar(o, leve)
         o.predio = cs.get(o.condominio_id)
         o.features = set(o.tags) | (
             set(o.predio.tags) | {"em-condominio"} if o.predio else set()
         )
+        if o.predio:
+            o.negativos |= o.predio.negativos
+            if {"c-piscina-fria", "c-piscina-aquecida"} <= o.negativos:
+                o.negativos.add("c-piscina")
+        if {"c-piscina-fria", "c-piscina-aquecida"} & o.features:
+            o.features.add("c-piscina")
         for a in o.disponiveis.values():
             a.volume, a.delta = stats.get(a.id, (0, 0))
         itens.append(o)
@@ -125,6 +137,18 @@ def buscar(itens, p, colecao="", facetas=False):
     if codigos:
         itens = [o for o in itens if o.codigo in codigos]
         p = type(p)()
+    problema = validar_parametros(p)
+    if problema:
+        return dict(
+            itens=[],
+            total=0,
+            contagens={},
+            area="Área de referência",
+            erros=[problema],
+            ruas=[],
+            predios=[],
+            pendentes=[],
+        )
     mod = p.get("negociacao", "")
     if mod not in ("", "venda", "aluguel"):
         erro.append("Negociação inválida.")
@@ -134,37 +158,11 @@ def buscar(itens, p, colecao="", facetas=False):
             itens = []
         mod = "aluguel"
     ordem_por = p.get("ordem", "")
-    limites = {}
-    for k in ("preco", "area"):
-        try:
-            for f in ("min", "max"):
-                v = p.get(k + "_" + f)
-                if v:
-                    if not re.fullmatch(r"\d{1,12}([.,]\d{1,2})?", v):
-                        raise ValueError
-                    limites[k + f] = Decimal(v.replace(",", "."))
-            if limites.get(k + "min", 0) > limites.get(k + "max", 10**14):
-                raise ValueError
-        except ValueError:
-            erro.append(
-                "Confira a faixa de " + ("preço" if k == "preco" else "área") + "."
-            )
-    if not mod and (
-        "precomin" in limites
-        or "precomax" in limites
-        or ordem_por in ("menor", "maior")
-    ):
+    if not mod and ordem_por in ("menor", "maior"):
         erro.append("Escolha comprar ou alugar para comparar preços.")
 
-    def faixa(k, v):
-        if k + "min" not in limites and k + "max" not in limites:
-            return True
-        return v != None and limites.get(k + "min", 0) <= v <= limites.get(
-            k + "max", 10**14
-        )
-
     grupos = ["tipo", "bairro", "quartos", "suites", "vagas"]
-    selecao = {k: set(p.getlist(k)) for k in grupos}
+    selecao = {k: set(filter(None, p.getlist(k))) for k in grupos}
     lote = (
         selecao["tipo"]
         and not Tipo.objects.filter(slug__in=selecao["tipo"])
@@ -179,6 +177,7 @@ def buscar(itens, p, colecao="", facetas=False):
     ruas = set()
     predios = set()
     res = []
+    pendentes = []
     for o in itens:
         if mod and mod not in o.disponiveis:
             continue
@@ -186,11 +185,24 @@ def buscar(itens, p, colecao="", facetas=False):
         if colecao == "em-alta" and x.delta <= 0:
             continue
         a = x.opcoes[0]
-        mensal = mod == "aluguel" and p.get("mensal")
-        if not faixa(
-            "preco", (None if a.incompleto else a.mensal) if mensal else a.preco
-        ) or not faixa("area", o.area[0]):
+        x.custo = custo(a, p)
+        situacao = avaliar(
+            x,
+            p,
+            (
+                x.custo
+                if x.custo is not None
+                else a.mensal if p.get("mensal") else a.preco
+            ),
+        )
+        if situacao is False:
             continue
+        if situacao is None:
+            x.pendente = "Característica a confirmar"
+        elif x.custo is None:
+            x.pendente = "Valor a confirmar"
+        else:
+            x.pendente = ""
         if (
             not lote
             and p.get("banheiros")
@@ -215,6 +227,10 @@ def buscar(itens, p, colecao="", facetas=False):
         for k, v in [("rua", rua), ("condominio", predio)]:
             if slugify(p.get(k, "")) not in slugify(v):
                 falhas.add(k)
+        if x.pendente:
+            if not falhas:
+                pendentes.append(x)
+            continue
         if not falhas:
             res.append(x)
         if facetas:
@@ -229,7 +245,7 @@ def buscar(itens, p, colecao="", facetas=False):
                 cont.update("atributo:" + v for v in o.features)
     if ordem_por in ["menor", "maior"] and mod:
         res.sort(
-            key=lambda o: o.opcoes[0].mensal if mensal else o.opcoes[0].preco,
+            key=lambda o: o.custo,
             reverse=ordem_por == "maior",
         )
     elif ordem_por == "local":
@@ -242,7 +258,13 @@ def buscar(itens, p, colecao="", facetas=False):
         res.sort(key=lambda o: o.pk not in destaques)
     elif not ordem_por:
         res.sort(key=lambda o: not o.destaque)
+    if not ordem_por and (p.get("preferir") or p.get("preco_alvo")):
+        alvo = (
+            Decimal(p["preco_alvo"].replace(",", ".")) if p.get("preco_alvo") else None
+        )
+        res.sort(key=lambda o: (-o.pontos, abs(o.custo - alvo) if alvo else 0))
     return dict(
+        pendentes=pendentes,
         itens=[] if erro else res,
         total=0 if erro else len(res),
         contagens=dict(cont),

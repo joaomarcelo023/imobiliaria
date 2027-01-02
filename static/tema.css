@@ -9,3 +9,6 @@
 .tema :is(#anunciar,aside){background:linear-gradient(130deg,var(--g),var(--fundo))}
 .tema :is(.busca i,.dots [aria-pressed=true]:after,.story .venda){background:var(--tom)}
 .tema .tools [aria-pressed=true]{color:var(--g)}
+.selo,.demo-tag,.demo{font:600 13px Barlow;color:#563300;background:#ffedbd;border-radius:7px;padding:4px 7px;display:inline-block}
+.story .demo-tag{position:absolute;z-index:1;top:9px;left:9px}
+.demo{margin:0 0 15px;padding:9px 12px;font-size:15px}

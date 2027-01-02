@@ -4,7 +4,19 @@ from django.conf.urls.static import static
 from portal.views import *
 from django.urls import include
 
+from portal.pesquisa import web
+
+from portal import mapa
+
 urlpatterns = [
+    path("mapa/", page, {"tela": "mapa"}),
+    path("api/mapa/pontos/", mapa.pontos),
+    path("api/mapa/cards/", mapa.cards),
+    path("api/mapa/referencias/", mapa.referencias),
+    path("painel/mapa/", mapa.carteira),
+    path("pesquisa/interpretar/", web.pesquisa),
+    path("pesquisa/sugestoes/", web.sugestoes),
+    path("painel/pesquisa/", web.pesquisa, {"simular": True}),
     path("painel/", include("portal.painel")),
     path("favicon.ico", favicon),
     path("admin/", admin.site.urls),

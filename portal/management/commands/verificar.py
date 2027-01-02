@@ -1,4 +1,9 @@
-from .seed_demo import *
+import json
+from PIL import Image
+from django.core.management.base import BaseCommand, CommandError
+from django.db import models as m
+from portal.models import Configuracao, Imovel, Condominio, Foto, Colecao, Story
+from portal.demo import root
 
 
 class Command(BaseCommand):

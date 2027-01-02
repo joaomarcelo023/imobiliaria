@@ -2,8 +2,10 @@
 {% block content %}
 <form id="editor" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% if lugar and edicao %}<input type="hidden" name="versao" value="{{obj.atualizacao.isoformat}}">{% endif %}
 <div class="heading"><h1>{% if config %}{{titulo}}{% elif edicao %}Editar {{nome}}{% else %}Novo {{nome}}{% endif %}</h1>
+{% if lugar and edicao %}<a class="line" href="/admin/portal/{% if aba == 'imoveis' %}imovel{% else %}condominio{% endif %}/{{obj.pk}}/change/#id_precisao">Localização geográfica</a>{% endif %}
 {% if edicao and obj.capa and aba == 'imoveis' %}<a class="line" href="/previa/{{obj.codigo}}/" target="_blank" rel="noopener">{% ico 'eye' %}Ver ficha salva</a>{% endif %}</div>
 {% if erro %}<div class="alert" role="alert">Revise os campos destacados. {{form.non_field_errors}}{% if request.FILES %}Selecione os arquivos novamente antes de salvar.{% endif %}</div>{% endif %}
+{% if aba == 'visual' %}{% include 'painel/demo.html' %}{% endif %}
 <div class="workspace {% if aba == 'visual' %}visual{% endif %}"><section class="box editor">
 {% if secoes|length > 1 %}<nav class="tabs">{% for n,fields in secoes %}<a href="#grupo{{forloop.counter}}">{{n}}</a>{% endfor %}</nav>{% endif %}
 {% for n,fields in secoes %}<section class="pad group" id="grupo{{forloop.counter}}">
@@ -35,5 +37,5 @@
 {% if lugar %}<div>{{form.situacao.errors}}<label>Situação {{form.situacao}}</label></div>{% endif %}
 <div class="push"></div><button class="primary" name="acao" value="salvar">{% ico 'check' %}{% if lugar and not edicao %}Salvar{% else %}Salvar alterações{% endif %}</button>
 {% if lugar and obj.situacao != 'publicado' %}<button class="line" name="acao" value="publicado">Publicar</button>{% endif %}</div>
-</form>{% endblock %}
+</form>{% if aba == 'visual' %}<form id="alternar-demo" method="post" action="/painel/visual/demo/">{% csrf_token %}</form>{% endif %}{% endblock %}
 

@@ -1,4 +1,5 @@
 <dialog id="filtros"><form action="{{acao}}" id="filter" data-colecao="{{colecao}}"><div class="row"><h2>Filtros</h2><button type="button" class="close">×</button></div><div class="scroll">
+{% if extras %}<h3>Da sua pesquisa</h3>{% for k,v,n in extras %}<label><input type="checkbox" checked name="{{k}}" value="{{v}}"> {{n}}</label> {% endfor %}{% endif %}
 <label>Código <input name="codigo" value="{{p.codigo}}" placeholder="0001, 0002"></label> <small>A busca por códigos ignora os outros critérios.</small>
 <h3>Negociação</h3><select name="negociacao" aria-label="Negociação"><option value="">Ambas</option><option value="venda" {% if p.negociacao == 'venda' %}selected{% endif %}>Comprar</option><option value="aluguel" {% if p.negociacao == 'aluguel' %}selected{% endif %}>Alugar</option></select>
 {% for k,n,pares in grupos %}
@@ -6,7 +7,7 @@
 <div data-group="{{k}}"><h3>{{n}}</h3>{% if k == 'bairro' %}<input id="find" placeholder="Buscar bairro" aria-label="Buscar bairro">{% endif %}<div class="checks">
 {% for s,v,checked in pares %}{% if k == 'tipo' and forloop.counter == 6 %}<details><summary>Mais tipos</summary>{% endif %}<label><input type="checkbox" name="{{k}}" value="{{s}}" {% if checked %}checked{% endif %}>{{v}} <small data-n="{{k}}:{{s}}"></small></label>{% if k == 'tipo' and forloop.last and forloop.counter >= 6 %}</details>{% endif %}{% endfor %}</div></div>
 {% if k == 'bairro' %}<div class="row"><label>Condomínio <input name="condominio" value="{{p.condominio}}" list="predios"></label><datalist id="predios"></datalist><label>Rua <input name="rua" value="{{p.rua}}" list="ruas"></label><datalist id="ruas"></datalist></div>
-<h3>Preço em R$ · selecione a negociação</h3><input name="preco_min" inputmode="decimal" value="{{p.preco_min}}" placeholder="Preço mínimo"><input name="preco_max" inputmode="decimal" value="{{p.preco_max}}" placeholder="Preço máximo"><label><input type="checkbox" name="mensal" {% if p.mensal %}checked{% endif %}> Aluguel com despesas conhecidas</label>
+<h3>Preço em R$ · selecione a negociação</h3><input name="preco_min" inputmode="decimal" value="{{p.preco_min}}" placeholder="Preço mínimo"><input name="preco_max" inputmode="decimal" value="{{p.preco_max}}" placeholder="Preço máximo"><label><input type="checkbox" name="mensal" {% if p.mensal %}checked{% endif %}> Custo mensal completo confirmado</label>
 <h3 id="area">Área em m²</h3><small>Privativa, construída para casas ou terreno para lotes. Na ausência, total ou IPTU.</small><p><input name="area_min" value="{{p.area_min}}" placeholder="Mínima em m²"><input name="area_max" value="{{p.area_max}}" placeholder="Máxima em m²"></p>
 <label id="ban">Banheiros mínimos <input type="number" name="banheiros" min="1" max="4" value="{{p.banheiros}}"></label>{% endif %}
 {% endfor %}</details></div><div class="bar"><span role="status"></span><button type="reset">Limpar</button><button class="btn" type="submit">Ver imóveis</button></div></form></dialog>

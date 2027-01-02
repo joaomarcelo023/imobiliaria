@@ -1,4 +1,5 @@
 from .catalogo import *
+from .pesquisa.web import apresentacao
 from django.http import HttpResponse, JsonResponse, QueryDict
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
@@ -28,7 +29,7 @@ def whatsapp(tel, texto, **dados):
     )
 
 
-def filtros(p):
+def filtros(p, exibir_demo):
     def grupo(k, n, pares):
         return (k, n, [(s, v, s in p.getlist(k)) for s, v in pares])
 
@@ -37,7 +38,12 @@ def filtros(p):
         "Tipo de imóvel",
         Tipo.objects.filter(ativo=True).values_list("slug", "nome"),
     )
-    yield grupo("bairro", "Bairro", Bairro.objects.values_list("slug", "nome"))
+    bairros = Bairro.objects.all()
+    if not exibir_demo:
+        bairros = bairros.filter(
+            Q(demo=False) | Q(imovel__demo=False) | Q(condominio__demo=False)
+        ).distinct()
+    yield grupo("bairro", "Bairro", bairros.values_list("slug", "nome"))
     for k, n in [("quartos", "Quartos"), ("suites", "Suítes"), ("vagas", "Vagas")]:
         yield grupo(
             k,
@@ -64,31 +70,27 @@ def filtros(p):
         yield grupo(
             "atributo",
             "Características • " + g,
-            ([("em-condominio", "Em condomínio")] if g == "condomínio" else [])
+            (
+                [
+                    ("em-condominio", "Em condomínio"),
+                    ("c-piscina", "Piscina no condomínio"),
+                ]
+                if g == "condomínio"
+                else []
+            )
             + [
                 (t.slug, t.nome) for t in tags if t.grupo == g and t.slug not in rapidas
             ],
         )
 
 
-def chips(p):
-    for k, vs in p.lists():
-        if k in ["page", "ordem"]:
-            continue
-        for v in set(vs):
-            if v:
-                q = p.copy()
-                q.setlist(k, [x for x in vs if x != v])
-                q.pop("page", None)
-                yield k.replace("_", " ") + " · " + v.replace(
-                    "-", " "
-                ), "?" + q.urlencode()
-
-
 @never_cache
 def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
     cfg = Configuracao.objects.first() or Configuracao()
-    itens, cs = catalogo()
+    exibir_demo = ExibicaoDemo.habilitada()
+    from . import mapa
+
+    itens, cs = catalogo(exibir_demo, leve=tela == "mapa")
     origin = settings.ORIGIN
     p = request.GET.copy()
     title = cfg.titulo.replace("{cidade}", cfg.cidade)
@@ -96,7 +98,12 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
     foto = cfg.social
     path = request.path
     colecao = slug if tela == "lista" else ""
-    ctx = {}
+    ctx = dict(voz=PreferenciasBusca.objects.first() or PreferenciasBusca())
+    if tela == "home":
+        ctx.update(
+            tipos_busca=Tipo.objects.filter(ativo=True),
+            bairros_busca=sorted({o.bairro for o in itens}, key=str),
+        )
     tel = "" if settings.DEMO else cfg.whatsapp
     index = (
         settings.INDEX
@@ -109,6 +116,13 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
         {"@type": "RealEstateAgent", "name": cfg.marca, "url": origin + "/"},
     ]
     if tela == "home":
+        base = mapa.config()
+        ctx.update(
+            geo=base.publica(),
+            texto_mapa=base.texto,
+            lista="/imoveis/",
+            url_mapa="/mapa/",
+        )
         ctx["atalhos"] = [
             (u, label)
             for tipo_slug, m, u, label in [
@@ -131,8 +145,20 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
             vendas=vendas[:8],
             alugueis=alugueis[:8],
             colecoes=Colecao.objects.all(),
-            quantidade=len(itens),
+            quantidade=(
+                sum(not o.demo for o in itens) if not settings.DEMO else len(itens)
+            ),
         )
+    elif tela == "mapa":
+        title = "Imóveis no mapa"
+        desc = (
+            "Explore imóveis em "
+            + cfg.cidade
+            + " por localização, referência ou distância."
+        )
+        index = False
+        ctx.update(mapa.contexto(p, itens))
+        colecao = ctx["colecao_mapa"]
     elif tela == "lista":
         title = "Todos os imóveis"
         if tipo:
@@ -149,7 +175,24 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
             title = c.nome if c else "Stories"
             ctx["texto"] = c.texto if c else ""
             index = index and bool(ctx["texto"])
+        ctx["url_mapa"] = mapa.url_mapa(p, colecao)
         r = buscar(itens, p, colecao, True)
+        if not r["total"] and not r["erros"] and tel and p:
+            criterios = []
+            if p.get("negociacao"):
+                criterios.append("compra" if p["negociacao"] == "venda" else "locação")
+            criterios += sorted(
+                {o.tipo.nome for o in itens if o.tipo.slug in p.getlist("tipo")}
+            )
+            criterios += sorted(
+                {o.bairro.nome for o in itens if o.bairro.slug in p.getlist("bairro")}
+            )
+            ctx["consulta_wa"] = whatsapp(
+                tel,
+                "Olá! Gostaria de ajuda para encontrar um imóvel"
+                + (" (" + ", ".join(criterios) + ")" if criterios else "")
+                + ".",
+            )
         pag = Paginator(r.pop("itens"), 24).get_page(p.get("page"))
         if pag.number > 1:
             path += "?page=" + str(pag.number)
@@ -162,7 +205,7 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
             r,
             pag=pag,
             cards=pag,
-            chips=list(chips(p)),
+            **apresentacao(itens, p, colecao, r["total"]),
             ordens=[
                 ("recentes", "Recentes"),
                 ("menor", "Menor preço"),
@@ -176,7 +219,9 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
                 "@type": "ItemList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": i, "url": origin + o.url}
-                    for i, o in enumerate(pag, pag.start_index())
+                    for i, o in enumerate(
+                        (x for x in pag if not x.demo), pag.start_index()
+                    )
                 ],
             }
         )
@@ -195,7 +240,7 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
             ).exists():
                 return HttpResponse("Anúncio encerrado.", status=410)
             raise Http404
-        if preview:
+        if preview or o.demo:
             tel = ""
         if not preview and slug != o.slug:
             return redirect(o.url + ("?" + p.urlencode() if p else ""), permanent=True)
@@ -258,16 +303,34 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
         title = "Minha lista"
     elif tela == "privacidade":
         title = "Privacidade"
-        ctx["texto"] = cfg.privacidade
+        ctx["texto"] = (
+            cfg.privacidade
+            + "\n\nMapa e localização\nSomente ao solicitar, sua posição é usada neste navegador para calcular distâncias em linha reta. Não enviamos a coordenada pessoal ao site. Ao abrir o mapa, o OpenStreetMap recebe o IP, a origem do site e a região dos blocos solicitados. Os imóveis consultados também podem indicar a região. Use uma referência pública se preferir. Limpar ou sair descarta sua posição."
+            + "\n\nPesquisa por voz\nO site não recebe áudio. O navegador pode processar a fala em um serviço externo se você autorizar. Revise antes de enviar. Sugestões usam o trecho digitado. Não inclua dados pessoais. Guardamos contagens agregadas, sem gravar frases. Os filtros da URL podem ficar no histórico e nos registros do servidor."
+        )
     else:
         pagina = get_object_or_404(Pagina, slug=slug)
         title = pagina.nome
         ctx["texto"] = pagina.texto
+    exemplo = bool(ctx.get("o") and ctx["o"].demo)
+    misto = (
+        (tela == "home" and any(i.demo for i in itens))
+        or (tela == "lista" and any(i.demo for i in pag))
+        or (tela == "condominios" and any(c.demo for c in cs.values()))
+    )
+    if exemplo:
+        tel = ""
+        graph = graph[:2]
+        title = "Demonstração · " + title
+    if exemplo or misto:
+        index = False
     seo = title
     if "o" in ctx:
         foto = o.capa or foto
         desc = o.resumo or o.descricao[:165]
         seo = o.seo or title + (" em " + str(o.bairro) if o.bairro else "")
+    if exemplo:
+        desc = "Anúncio fictício para demonstração. " + desc
     canonical = origin + path
     if tela != "home":
         graph.append(
@@ -284,7 +347,7 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
     if tela == "ficha" and "anon" not in request.session:
         request.session["anon"] = token_hex(24)
     get_token(request)
-    return render(
+    response = render(
         request,
         "site.html",
         dict(
@@ -300,23 +363,28 @@ def page(request, tela="home", slug="", codigo="", mod="", tipo=""):
             ),
             index=index,
             origin=origin,
-            demo=settings.DEMO,
+            demo=exemplo or misto,
+            exemplo=exemplo,
+            permitir_visita=settings.DEMO or not exemplo,
             tela=tela,
             p=p,
-            grupos=filtros(p),
+            grupos=filtros(p, exibir_demo),
             colecao=colecao,
-            acao=request.path if colecao else "/imoveis/",
+            acao=request.path if colecao or tela == "mapa" else "/imoveis/",
             links=Pagina.objects.filter(menu=True),
             vender=whatsapp(tel, cfg.vender),
             alugar=whatsapp(tel, cfg.alugar),
             wa=whatsapp(tel, "Olá! Gostaria de mais informações."),
         ),
     )
+    response.pode_ditar = ctx["voz"].voz != "desativada"
+    return response
 
 
 def contagem(request):
     r = buscar(catalogo()[0], request.GET, request.GET.get("colecao", ""), True)
     r.pop("itens")
+    r.pop("pendentes", None)
     return JsonResponse(r)
 
 
@@ -361,6 +429,7 @@ def registrar(request):
         (
             a
             for o in catalogo()[0]
+            if settings.DEMO or not o.demo
             for a in o.disponiveis.values()
             if str(a.pk) == request.POST.get("id")
         ),
@@ -385,11 +454,12 @@ def robots(request):
 def sitemap(request):
     urls = []
     if settings.INDEX and Configuracao.objects.exclude(whatsapp="").exists():
-        itens, cs = catalogo()
+        itens, cs = catalogo(False)
+        misto = ExibicaoDemo.habilitada()
         urls = (
-            [("/", "")]
-            + ([("/condominios/", "")] if cs else [])
-            + ([("/imoveis/", "")] if itens else [])
+            ([] if misto else [("/", "")])
+            + ([("/condominios/", "")] if cs and not misto else [])
+            + ([("/imoveis/", "")] if itens and not misto else [])
             + [(o.url, o.atualizacao.date()) for o in [*itens, *cs.values()]]
         )
     xml = "".join(

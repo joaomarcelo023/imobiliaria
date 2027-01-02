@@ -1,0 +1,8 @@
+{% load ui %}
+<form class="busca pedido-form" role="search" action="/pesquisa/interpretar/" method="post" autocomplete="off">
+{% csrf_token %}<input type="hidden" name="canal" value="texto">
+{% if uid == 'refino' %}<input type="hidden" name="contexto" value="{{contexto}}">{% endif %}
+<button aria-label="Pesquisar" type="submit">{% icon 'search' %}</button>
+<input type="search" name="texto" id="busca-{{uid}}" required maxlength="500" role="combobox" aria-expanded="false" aria-controls="opcoes-{{uid}}" aria-autocomplete="list" aria-label="{% if uid == 'refino' %}Refinar esta busca{% else %}Buscar imóveis{% endif %}" placeholder="{% if uid == 'topo' %}O que procura em {{cfg.cidade}}?{% elif uid == 'refino' %}Só as com piscina{% else %}Casa com quintal no Alto até R$ 900 mil{% endif %}">
+{% if voz.voz != 'desativada' %}<button type="button" hidden class="ditar btn" aria-label="Pesquisar por voz">{% icon 'mic' %}</button>{% endif %}
+<div class="sugestoes" id="opcoes-{{uid}}" role="listbox" aria-label="Sugestões" hidden></div></form>

@@ -51,6 +51,9 @@ class Fluxo(StaticLiveServerTestCase):
             MEDIA_ROOT=Path(tmp)
         ):
             call_command("seed_demo")
+            from .models import Colecao
+            colecao_id=Colecao.objects.first().pk
+            demo_id=Imovel.objects.get(codigo="0001").pk
             password = secrets.token_urlsafe(30)
             get_user_model().objects.create_superuser(
                 username="administrador", password=password
@@ -59,6 +62,14 @@ class Fluxo(StaticLiveServerTestCase):
                 b = pw.chromium.launch(channel="chrome")
                 t = b.new_page(viewport=dict(width=1360, height=920))
                 t.set_default_timeout(4000)
+                t.route(
+                    "https://tile.openstreetmap.org/**",
+                    lambda r: r.fulfill(
+                        status=200,
+                        content_type="image/svg+xml",
+                        body='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>',
+                    ),
+                )
                 erros = []
                 t.on("pageerror", lambda err: erros.append(str(err)))
                 t.on(
@@ -105,15 +116,26 @@ class Fluxo(StaticLiveServerTestCase):
                     "condominios/",
                     "stories/",
                     "bairros/",
-                    "colecoes/1/",
+                    f"colecoes/{colecao_id}/",
                     "contato/",
-                    "imoveis/1/",
+                    f"imoveis/{demo_id}/",
                     "visual/",
                 ):
                     abrir(u)
                     for w in [360, 768, 1024, 1360]:
                         largura(w)
                 captura("visual")
+                salvar("button[value=ocultar]")
+                t.wait_for_selector("button[value=ativar]")
+                t.goto(self.live_server_url + "/imoveis/")
+                assert not t.locator("article").count()
+                abrir("visual/")
+                t.once("dialog", lambda d: d.accept())
+                salvar("button[value=ativar]")
+                t.wait_for_selector("button[value=ocultar]")
+                t.goto(self.live_server_url + "/imoveis/")
+                assert t.locator("article .selo").count() == 16
+                abrir("visual/")
                 t.check("input[value=oceano]")
                 t.select_option("#id_cantos", "retos")
                 t.set_input_files("#id_logo", "seed_assets/logo.png")
@@ -176,11 +198,11 @@ class Fluxo(StaticLiveServerTestCase):
                 t.select_option("#id_imovel", label="5555 • Casa da serra")
                 t.select_option("#id_modalidade", "venda")
                 salvar()
-                abrir("colecoes/1/")
+                abrir(f"colecoes/{colecao_id}/")
                 salvar()
                 abrir("contato/")
                 salvar()
-                abrir("imoveis/1/")
+                abrir(f"imoveis/{demo_id}/")
                 salvar()
                 t.click('form[action="/painel/sair/"] button')
                 t.wait_for_selector("#id_username")

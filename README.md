@@ -13,6 +13,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py dicionario
+.\.venv\Scripts\python.exe manage.py mapa_demo
 .\.venv\Scripts\python.exe manage.py verificar
 .\.venv\Scripts\python.exe manage.py createsuperuser
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
@@ -25,7 +27,7 @@ Acesse /admin/ com a conta criada. Na instalação local original, pode usar ..\
 1. Na home, abra o primeiro story. Em #0001, alterne compra e aluguel e confira os encargos. Abra a grade, as fotos e o condomínio.
 2. Favorite o imóvel e entre em /minha-lista/. Os dados ficam somente neste navegador.
 3. Em Filtros, escolha compra, apartamento, Agriões, dois quartos e preço máximo de 685000. O limite inclui #0001.
-4. As buscas livres do cabeçalho e do painel, o mapa e a prévia de similares são ilustrativos. O botão Filtros e /imoveis/ fazem a consulta real.
+4. O cabeçalho, o painel da home e a listagem aceitam [pesquisa por texto e voz](docs/PESQUISA.md). O [mapa interativo](docs/MAPA_V1.md) usa localizações públicas aprovadas. A prévia de similares continua ilustrativa.
 5. Os links de WhatsApp são desativados na demonstração. A coleção Em Alta depende de crescimento real. O ranking usa hoje e os seis dias locais anteriores.
 
 ## Operação

@@ -17,6 +17,22 @@ all('[data-dismiss]').forEach(b=>b.onclick=()=>b.parentNode.remove())
 const editor=get('#editor')
 if(editor){
  let dirty=false
+ const demoForm=get('#alternar-demo')
+ if(demoForm)demoForm.onsubmit=e=>{
+  if(dirty){
+   e.preventDefault()
+   alert('Salve as alterações de aparência antes de mudar a demonstração.')
+   return
+  }
+  const button=e.submitter
+  if(button.value==='ativar'&&!confirm('Exibir anúncios fictícios para todos os visitantes do site? Os anúncios reais serão mantidos.')){
+   e.preventDefault()
+   return
+  }
+  if(button.getAttribute('aria-busy')){e.preventDefault();return}
+  button.setAttribute('aria-busy','true')
+  button.textContent=button.value==='ativar'?'Preparando exemplos…':'Ocultando…'
+ }
  editor.addEventListener('input',()=>dirty=true)
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
  editor.addEventListener('submit',event=>{

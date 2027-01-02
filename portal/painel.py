@@ -15,6 +15,12 @@ from django.utils.text import slugify
 from django.views.decorators.cache import never_cache
 from django.conf import settings
 from .catalogo import catalogo
+from django.views.decorators.http import require_POST
+from django.db import DatabaseError
+from django.core.exceptions import ValidationError
+from .demo import definir_demo
+from .models import ExibicaoDemo
+import logging
 from .models import (
     Imovel,
     Condominio,
@@ -63,14 +69,14 @@ GRUPOS = {
         ("Localização", LOCAL),
         (
             "Detalhes",
-            "quartos suites banheiros vagas andar conservacao privativa construida total terreno iptu frente topografia atributos",
+            "quartos suites banheiros vagas andar conservacao privativa construida total terreno iptu frente topografia atributos ausentes",
         ),
         ("Valores", ""),
         ("Fotos", "capa alt foco"),
         ("Divulgação", "destaque investir similar slug seo resumo"),
     ],
     "condominios": [
-        ("Dados básicos", "codigo titulo entrega descricao atributos"),
+        ("Dados básicos", "codigo titulo entrega descricao atributos ausentes"),
         ("Localização", LOCAL.replace("condominio ", "")),
         ("Fotos", "capa alt foco"),
         ("Divulgação", "destaque slug seo resumo"),
@@ -215,15 +221,44 @@ def tela(request, aba, arquivo, **ctx):
             aba=aba,
             titulo=TITULOS[aba],
             cfg=Configuracao.objects.first(),
-            demo=settings.DEMO,
+            demo=ExibicaoDemo.habilitada(),
             **ctx,
         ),
     )
 
 
+@restrito
+@require_POST
+def demonstracao(request):
+    acao = request.POST.get("acao")
+    if acao not in ("ativar", "ocultar"):
+        from django.http import HttpResponseBadRequest
+
+        return HttpResponseBadRequest("Ação inválida.")
+    try:
+        definir_demo(acao == "ativar")
+    except (OSError, DatabaseError, ValidationError, ValueError, KeyError):
+        logging.getLogger(__name__).exception("Falha na configuração de demonstração")
+        messages.error(
+            request,
+            "Não foi possível alterar a demonstração. Confira o espaço em disco, as migrações e os arquivos em seed_assets.",
+        )
+    else:
+        messages.success(
+            request,
+            (
+                "Demonstração ativada. Os exemplos estão visíveis no site."
+                if acao == "ativar"
+                else "Demonstração desativada. Apenas anúncios reais aparecem no site."
+            ),
+        )
+    return redirect("/painel/visual/")
+
+
 def imoveis():
     return (
-        Imovel.objects.select_related("bairro", "tipo")
+        Imovel.objects.filter(**({} if settings.DEMO else {"demo": False}))
+        .select_related("bairro", "tipo")
         .prefetch_related("ofertas")
         .order_by("-atualizacao", "-pk")
     )
@@ -231,7 +266,7 @@ def imoveis():
 
 @restrito
 def inicio(request):
-    itens, _ = catalogo()
+    itens, _ = catalogo(settings.DEMO and ExibicaoDemo.habilitada())
     stats = [
         ("house", "Imóveis no site", len(itens), "publico"),
         ("tag", "À venda", sum("venda" in o.disponiveis for o in itens), "venda"),
@@ -244,7 +279,7 @@ def inicio(request):
         (
             "edit",
             "Rascunhos",
-            Imovel.objects.filter(situacao="rascunho").count(),
+            imoveis().filter(situacao="rascunho").count(),
             "rascunho",
         ),
     ]
@@ -273,6 +308,11 @@ def lista(request, aba):
         rows = rows.select_related("bairro")
     elif model == Story:
         rows = model.objects.select_related("imovel")
+    if not settings.DEMO:
+        if model in (Condominio, Bairro):
+            rows = rows.filter(demo=False)
+        if model == Story:
+            rows = rows.filter(imovel__demo=False)
     if q:
         if model in (Imovel, Condominio):
             rows = rows.filter(
@@ -349,7 +389,7 @@ class Campos(forms.ModelForm):
                 f.widget = forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})
             elif isinstance(f, forms.ModelMultipleChoiceField):
                 f.widget = forms.CheckboxSelectMultiple()
-                if k == "atributos":
+                if k in ("atributos", "ausentes"):
                     f.queryset = Caracteristica.objects.filter(
                         grupo=(
                             "privativa"
@@ -371,6 +411,12 @@ class Campos(forms.ModelForm):
                 "resumo",
             ):
                 f.widget = forms.Textarea(attrs={"rows": 4})
+            if (
+                not settings.DEMO
+                and isinstance(f, forms.ModelChoiceField)
+                and f.queryset.model in (Bairro, Condominio, Imovel)
+            ):
+                f.queryset = f.queryset.filter(demo=False)
             if k == "codigo" and self.instance.pk:
                 f.disabled = True
             if k == "paleta":
@@ -389,6 +435,10 @@ class Campos(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
+        if set(data.get("atributos", [])) & set(data.get("ausentes", [])):
+            self.add_error(
+                "ausentes", "Confira os itens marcados como presentes e ausentes."
+            )
         if "slug" in self.fields and not data.get("slug"):
             data["slug"] = slugify(data.get("titulo") or data.get("nome") or "")[
                 : self.fields["slug"].max_length
@@ -439,6 +489,12 @@ def editar(request, aba, pk=None):
         if config
         else (get_object_or_404(model, pk=pk) if pk else model())
     )
+    if not settings.DEMO and (
+        getattr(obj, "demo", False) or (model == Story and pk and obj.imovel.demo)
+    ):
+        from django.http import Http404
+
+        raise Http404
     lugar = model in (Imovel, Condominio)
     grupos = GRUPOS[aba]
     campos = [k for _, keys in grupos for k in keys.split()]
@@ -456,7 +512,7 @@ def editar(request, aba, pk=None):
         else {}
     )
     if lugar and not pk and not post:
-        ultimo = model.objects.order_by("-pk").values_list("pk", flat=True).first() or 0
+        ultimo = model.objects.filter(demo=False).count()
         while model.objects.filter(codigo=f"{ultimo+1:04d}").exists():
             ultimo += 1
         initial["codigo"] = f"{ultimo+1:04d}"
@@ -590,6 +646,7 @@ def editar(request, aba, pk=None):
 
 urlpatterns = [
     path("", inicio),
+    path("visual/demo/", demonstracao),
     path("entrar/", Login.as_view()),
     path("sair/", LogoutView.as_view(next_page="/painel/entrar/")),
 ]

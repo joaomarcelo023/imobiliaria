@@ -1,0 +1,32 @@
+{% load ui %}{{geo|json_script:"geo-config"}}
+<section id="geografia" class="{% if mini %}mini{% else %}inteiro{% endif %}" aria-label="Mapa de imóveis">
+{% if mini %}<div class="row cab-geo"><div><h2>Imóveis <strong>perto de você</strong></h2><p>{{texto_mapa}}</p></div>
+<a href="{{url_mapa}}" class="abrir-mapa">{% icon 'mapa' %} Ver imóveis no mapa</a>
+<button class="btn gps">{% icon 'alvo' %} <span>Perto de mim</span></button></div>
+{% else %}<div class="cab-geo"><a class="voltar" href="{{lista}}" aria-label="Voltar ao catálogo">←</a><h1>Imóveis no mapa</h1>
+<button id="so-lista" class="btn">Só a lista</button><button id="partilhar" aria-label="Compartilhar mapa">{% icon 'share' %}</button><button data-open="filtros" aria-label="Filtros do mapa">{% icon 'filter' %}</button></div>{% endif %}
+<div class="geo-acoes" {% if mini %}hidden{% endif %}>
+{% if not mini %}<button class="btn gps">{% icon 'alvo' %} <span>Usar minha localização</span></button>{% endif %}
+<div class="lugares">{% icon 'search' %}<input id="lugar" aria-label="Perto de um lugar" placeholder="Perto de um lugar: escola, hospital, rua…" autocomplete="off" maxlength="80"><div id="lugar-lista" hidden></div></div>
+<div id="raios" aria-label="Alterar raio"></div>
+<button id="manual" title="Escolher um ponto no mapa" aria-label="Escolher um ponto no mapa">{% icon 'mapa' %}</button>
+</div>
+<div class="geo-info"><span id="explica">Usamos sua posição para ordenar por distância. Você também pode escolher um lugar.</span>
+<button id="limpar-geo" hidden>Limpar localização</button><button id="mais-raio" hidden>Ampliar raio</button>
+<a class="catalogo-geo" href="{{lista}}">Ver todo o catálogo</a></div>
+<div id="aviso-mapa" role="status"></div>
+<div class="geo-painel">
+<div class="visual">
+{% if mini %}<div class="reserva-mapa">{% img cfg.mapa 'Ilustração da região' 50 1200 %}<small>Imagem ilustrativa</small></div>{% endif %}
+<div class="cartografia" aria-label="Mapa interativo" tabindex="0"></div>
+<button id="aplicar-area" hidden>Buscar nesta área</button>
+{% if mini %}<button id="explorar">Toque para explorar</button>{% endif %}
+</div>
+<div class="resultados">
+<div class="geo-topo"><button id="alca" aria-label="Alterar altura da lista"></button><div><strong id="geo-total" aria-live="polite">Consultando imóveis…</strong><small id="geo-global"></small></div>
+{% if mini %}<button id="escolher">Escolher um lugar</button><a class="ampliar" href="/mapa/">Ampliar mapa ↗</a>
+{% else %}<label><input id="auto-area" type="checkbox" checked> Atualizar ao mover o mapa</label><button id="expandir">Ver lista</button>{% endif %}</div>
+<div class="geo-scroll" tabindex="0"><p id="sem-pontos" hidden></p><div class="geo-cards {% if mini %}rail{% endif %}"></div><button id="mais-geo" class="btn" hidden>Mostrar mais</button></div>
+</div></div>
+<dialog id="geo-previa"><button class="close" aria-label="Fechar prévia">×</button><h2></h2><div class="geo-cards"></div><button id="mais-previa" hidden>Mostrar mais</button></dialog>
+<noscript><style>.geo-painel,.geo-acoes,.gps,#so-lista,#partilhar,#aviso-mapa{display:none!important}</style><p>Ative JavaScript para explorar o mapa ou <a href="{{lista}}">consulte a lista com filtros</a>.</p></noscript></section>

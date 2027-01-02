@@ -61,6 +61,8 @@ def img(f, alt="", foco=50, size=400, primeira=False):
 @register.simple_tag
 def icon(k):
     paths = {
+        "mapa":"M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17",
+        "alvo":"M12 1v5m0 12v5M1 12h5m12 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
         "heart": "M12 21C-6 10 5 -1 12 6C19 -1 30 10 12 21Z",
         "share": "M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2",
         "menu": "M2 5h20M2 12h20M2 19h20",

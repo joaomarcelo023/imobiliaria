@@ -1,6 +1,6 @@
 from django.contrib import admin, messages
 from django.http import QueryDict
-from django.forms.models import BaseInlineFormSet
+from django.forms.models import BaseInlineFormSet, ModelForm
 from django.utils.html import format_html
 from .catalogo import *
 
@@ -83,7 +83,20 @@ def mini(f):
     return format_html('<img src="{}" width="90">', f.url) if f else "Sem foto"
 
 
-class Cadastro(admin.ModelAdmin):
+from .admin_geo import CadastroGeo, FormGeo, FiltroMapa, CAMPO_GEO, Recursos
+
+
+class DadosLugar(FormGeo):
+    def clean(self):
+        data = super().clean()
+        if set(data.get("atributos", [])) & set(data.get("ausentes", [])):
+            self.add_error("ausentes", "Há itens marcados como presentes e ausentes.")
+        return data
+
+
+class Cadastro(CadastroGeo, admin.ModelAdmin):
+    form = DadosLugar
+
     def get_readonly_fields(self, r, obj=None):
         return list(self.readonly_fields) + (["codigo"] if obj else [])
 
@@ -107,19 +120,25 @@ class Cadastro(admin.ModelAdmin):
             else q
         )
 
-    class Media:
-        js = ["fotos.js"]
+    class Media(Recursos):
+        js = [*Recursos.js, "fotos.js"]
 
     prepopulated_fields = {"slug": ["titulo"]}
     search_fields = ["codigo", "titulo", "rua"]
     autocomplete_fields = ["bairro"]
-    filter_horizontal = ["atributos"]
-    readonly_fields = ["publicado", "atualizacao"]
-    list_filter = ["situacao", "bairro"]
-    actions = ["suspender", "arquivar", "publicar", "destacar"]
+    filter_horizontal = ["atributos", "ausentes"]
+    readonly_fields = [
+        "publicado",
+        "atualizacao",
+        "aprovado_por",
+        "aprovado_em",
+        "editor_geo",
+    ]
+    list_filter = ["situacao", "bairro", FiltroMapa]
+    actions = ["retirar_mapa", "suspender", "arquivar", "publicar", "destacar"]
 
     def formfield_for_manytomany(self, field, request, **kw):
-        if field.name == "atributos":
+        if field.name in ("atributos", "ausentes"):
             kw["queryset"] = Caracteristica.objects.filter(
                 grupo="privativa" if self.model == Imovel else "condomínio"
             )
@@ -160,6 +179,7 @@ class Imoveis(Cadastro):
         "bairro",
         "tipo",
         "precos",
+        "estado_geo",
         "situacao",
         "atualizacao",
         "previa",
@@ -172,6 +192,7 @@ class Imoveis(Cadastro):
     search_fields = Cadastro.search_fields + ["condominio__titulo"]
     autocomplete_fields = ["bairro", "condominio"]
     fieldsets = [
+        CAMPO_GEO,
         (
             "Identificação",
             {"fields": [("codigo", "situacao"), "titulo", "slug", "tipo", "descricao"]},
@@ -200,6 +221,7 @@ class Imoveis(Cadastro):
                     "andar",
                     "conservacao",
                     "atributos",
+                    "ausentes",
                 ]
             },
         ),
@@ -234,7 +256,31 @@ class Imoveis(Cadastro):
 @admin.register(Condominio)
 class Predios(Cadastro):
     inlines = [Fotos]
-    list_display = ["foto", "codigo", "titulo", "bairro", "situacao", "unidades"]
+    fieldsets = [
+        (
+            "Condomínio",
+            {
+                "fields": [
+                    f.name
+                    for f in Condominio._meta.fields
+                    if f.name not in {f.name for f in Geografia._meta.fields}
+                    and f.editable
+                    and not f.primary_key
+                ]
+                + ["atributos", "ausentes", "publicado", "atualizacao"]
+            },
+        ),
+        CAMPO_GEO,
+    ]
+    list_display = [
+        "foto",
+        "codigo",
+        "titulo",
+        "bairro",
+        "situacao",
+        "unidades",
+        "estado_geo",
+    ]
 
     def unidades(self, o):
         return format_html(
@@ -284,3 +330,43 @@ def painel(request, extra_context=None):
 
 
 admin.site.index = painel
+
+
+@admin.register(PreferenciasBusca)
+class Voz(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not PreferenciasBusca.objects.exists() and super().has_add_permission(
+            request
+        )
+
+
+@admin.register(TermoBusca)
+class Sinonimos(admin.ModelAdmin):
+    list_display = [
+        "termo",
+        "tipo",
+        "bairro",
+        "condominio",
+        "atributo",
+        "prioridade",
+        "peso",
+        "ativo",
+    ]
+    list_filter = ["ativo"]
+    search_fields = ["termo", "normalizado"]
+    autocomplete_fields = ["bairro", "condominio", "tipo", "atributo"]
+
+
+@admin.register(MetricaBusca)
+class Estatisticas(Visitas):
+    list_display = [
+        "dia",
+        "canal",
+        "modalidade",
+        "estado",
+        "faixa",
+        "quantidade",
+        "desconhecidos",
+    ]
+    list_filter = ["dia", "canal", "estado"]
+    exclude = []

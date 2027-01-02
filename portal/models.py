@@ -48,6 +48,7 @@ def foco():
 
 
 def validar(f):
+    fechar = getattr(f, "_committed", False) and f.closed
     try:
         if f.size > 12582912 or Path(f.name).suffix.lower() not in [
             ".jpg",
@@ -65,6 +66,9 @@ def validar(f):
         raise ValidationError(
             "Use JPEG, PNG ou WebP válido até 12 MB e 24 megapixels."
         ) from e
+    finally:
+        if fechar:
+            f.close()
 
 
 def imagem():
@@ -175,7 +179,21 @@ class Nome(m.Model):
         return self.nome
 
 
+class ExibicaoDemo(m.Model):
+    """Preferência do catálogo independente do ambiente e da identidade visual."""
+
+    ativa = m.BooleanField(default=False)
+
+    @classmethod
+    def habilitada(cls):
+        from django.conf import settings
+
+        valor = cls.objects.filter(pk=1).values_list("ativa", flat=True).first()
+        return settings.DEMO if valor is None else valor
+
+
 class Bairro(Nome):
+    demo = m.BooleanField(default=False, editable=False)
     cidade = txt("Teresópolis")
     uf = txt("RJ")
     sinonimos = txt()
@@ -195,7 +213,10 @@ class Caracteristica(Nome):
         return self.grupo + " • " + self.nome
 
 
-class Lugar(Base):
+from .geo import Geografia, Mapa, Referencia
+
+
+class Lugar(Base, Geografia):
     codigo = m.SlugField(unique=True, max_length=30)
     slug = m.SlugField(max_length=160, blank=True)
     titulo = txt()
@@ -208,6 +229,13 @@ class Lugar(Base):
     capa = imagem()
     alt = txt()
     foco = foco()
+    ausentes = m.ManyToManyField(
+        Caracteristica,
+        blank=True,
+        related_name="+",
+        verbose_name="Ausências confirmadas",
+        help_text="Marque apenas características cuja ausência foi verificada.",
+    )
     atributos = m.ManyToManyField(Caracteristica, blank=True)
     seo = txt()
     resumo = txt()
@@ -235,6 +263,12 @@ class Lugar(Base):
                 raise ValidationError(erros)
 
     def save(self, *a, **kw):
+        if self.aprovacao and (
+            not self.exibir_no_mapa or self.assinatura() != self.aprovacao
+        ):
+            self.aprovacao = ""
+            self.aprovado_em = None
+            self.aprovado_por = None
         if not self.publicado and self.situacao == "publicado":
             self.publicado = timezone.now()
         super().save(*a, **kw)
@@ -294,6 +328,12 @@ class Imovel(Lugar):
         super().clean()
         if self.suites and self.quartos != None and self.suites > self.quartos:
             raise ValidationError({"suites": "Confira o número de quartos."})
+        if self.condominio and self.demo != self.condominio.demo:
+            raise ValidationError(
+                {
+                    "condominio": "Não misture imóveis reais e condomínios de demonstração."
+                }
+            )
         if self.condominio and self.bairro_id != self.condominio.bairro_id:
             raise ValidationError({"bairro": "Use o mesmo bairro do condomínio."})
 
@@ -476,3 +516,91 @@ class Pagina(Nome):
 
     class Meta:
         verbose_name_plural = "Páginas"
+
+
+class PreferenciasBusca(m.Model):
+    voz = m.CharField(
+        max_length=12,
+        default="flexivel",
+        choices=[
+            ("flexivel", "Preferir local e oferecer navegador com aviso"),
+            ("local", "Somente local"),
+            ("desativada", "Desativada"),
+        ],
+    )
+    segundos = m.PositiveSmallIntegerField(
+        default=30, validators=[MinValueValidator(5), MaxValueValidator(60)]
+    )
+    margem = m.PositiveSmallIntegerField(
+        "Faixa de preço aproximada (%)", default=10, validators=[MaxValueValidator(40)]
+    )
+
+    class Meta:
+        verbose_name_plural = "Pesquisa • voz e preços"
+
+    def __str__(self):
+        return self.get_voz_display()
+
+
+class TermoBusca(m.Model):
+    termo = m.CharField(max_length=80)
+    normalizado = m.CharField(max_length=160, db_index=True, editable=False)
+    tipo = ref(Tipo)
+    atributo = ref(Caracteristica)
+    bairro = ref(Bairro)
+    condominio = ref(Condominio)
+    prioridade = m.PositiveSmallIntegerField(
+        default=1, validators=[MaxValueValidator(100)]
+    )
+    peso = m.PositiveSmallIntegerField(
+        "Peso de preferência (zero para sinônimo)",
+        default=0,
+        validators=[MaxValueValidator(100)],
+    )
+    ativo = m.BooleanField(default=True)
+
+    class Meta:
+        verbose_name_plural = "Pesquisa • sinônimos e conceitos"
+
+    def clean(self):
+        from .pesquisa.interpretador import palavras
+
+        if (
+            not palavras(self.termo)
+            or sum(
+                bool(v)
+                for v in [
+                    self.tipo_id,
+                    self.atributo_id,
+                    self.bairro_id,
+                    self.condominio_id,
+                ]
+            )
+            != 1
+        ):
+            raise ValidationError("Informe um termo e escolha exatamente um destino.")
+        if self.peso and not self.atributo_id:
+            raise ValidationError("Use peso somente com uma característica.")
+
+    def save(self, *a, **kw):
+        from .pesquisa.interpretador import palavras
+
+        self.normalizado = palavras(self.termo)
+        super().save(*a, **kw)
+
+    def __str__(self):
+        return self.termo
+
+
+class MetricaBusca(m.Model):
+    dia = m.DateField(default=timezone.localdate)
+    canal = m.CharField(max_length=10)
+    estado = m.CharField(max_length=35)
+    faixa = m.CharField(max_length=12)
+    modalidade = m.CharField(max_length=10, blank=True)
+    quantidade = m.PositiveIntegerField(default=0)
+    desconhecidos = m.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name_plural = "Pesquisa • estatísticas"
+        unique_together = [("dia", "canal", "estado", "faixa", "modalidade")]
